@@ -82,7 +82,7 @@ jobs:
   target:
     needs: version
     if: >-
-      always() && vars.RELEASES_ENABLED == 'true' && github.ref == 'refs/heads/main' &&
+      !cancelled() && vars.RELEASES_ENABLED == 'true' && github.ref == 'refs/heads/main' &&
       (needs.version.outputs.created == 'true' || inputs.tag != '')
     runs-on: ubuntu-latest
     permissions:
@@ -109,10 +109,19 @@ jobs:
           # Stop before PyPI if there is no GitHub release to attach the files to.
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName >/dev/null || {
             echo "::error::no GitHub release for $TAG"; exit 1; }
+          # A rebuild only fills a release that published nothing: rebuilt files can
+          # differ from the originals, so never pair them with files already out.
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            assets=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')
+            [ "$assets" = 0 ] || { echo "::error::$TAG already has release assets"; exit 1; }
+            if curl -sfo /dev/null "https://pypi.org/pypi/${GITHUB_REPOSITORY#*/}/${TAG#v}/json"; then
+              echo "::error::$TAG is already on PyPI"; exit 1
+            fi
+          fi
           { echo "tag=$TAG"; echo "sha=$sha"; } >> "$GITHUB_OUTPUT"
   ci:
     needs: target
-    if: always() && needs.target.result == 'success'
+    if: ${{ !cancelled() && needs.target.result == 'success' }}
     uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository] -- portable local reuse
     with:
       # Exactly the commit the tag points at; the build job checks that too.
@@ -121,7 +130,7 @@ jobs:
       contents: read
   build:
     needs: [target, ci]
-    if: always() && needs.target.result == 'success' && needs.ci.result == 'success'
+    if: ${{ !cancelled() && needs.target.result == 'success' && needs.ci.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -154,7 +163,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: [target, build]
-    if: always() && needs.build.result == 'success'
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: pypi
