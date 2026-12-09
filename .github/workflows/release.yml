@@ -133,6 +133,12 @@ jobs:
           # push replaced a waiting run, so Release Please tagged an earlier merge),
           # rerun from the tag instead of building here.
           if [ "$sha" != "$GITHUB_SHA" ]; then
+            # A run from the tag already uses the tag's commit; never hand off twice.
+            [ "$GITHUB_REF_TYPE" != tag ] || { echo "::error::$tag is $sha, not $GITHUB_SHA"; exit 1; }
+            # A tag made before this hand-off carries a workflow that cannot rebuild it.
+            gh api "repos/$GITHUB_REPOSITORY/contents/.github/workflows/release.yml?ref=$tag" \
+              -H 'Accept: application/vnd.github.raw' | grep -q 'hand off to a run from the tag' || {
+              echo "::error::the workflow at $tag cannot rebuild it; ship a new patch release"; exit 1; }
             gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "$tag"
             echo "::notice::$tag is $sha, not this run's commit; handed off to a run from the tag"
             echo "deferred=true" >> "$GITHUB_OUTPUT"
@@ -223,6 +229,10 @@ jobs:
             404) pypi='[]' ;;
             *) echo "::error::PyPI returned HTTP $code for $PROJECT ${TAG#v}"; exit 1 ;;
           esac
+          # PyPI must hold no wheel or sdist for this version that this build lacks.
+          extra=$(jq -r '.[].name' <<< "$pypi" | while read -r name; do
+            [ -e "dist/$name" ] || echo "$name"; done)
+          [ -z "$extra" ] || { echo "::error::PyPI already has files this build lacks: $extra"; exit 1; }
           published=$(jq -s add <<< "$assets $pypi")
           for f in dist/*.whl dist/*.tar.gz; do
             name=$(basename "$f")
@@ -240,7 +250,7 @@ jobs:
         with:
           skip-existing: true
       # skip-existing does not compare bytes, so a file uploaded after the check above
-      # would pass silently. Attach nothing until PyPI serves exactly these files.
+      # would pass silently. Attach nothing until PyPI serves exactly these files, no more.
       - name: Require PyPI to serve these files
         env:
           TAG: ${{ needs.target.outputs.tag }}
@@ -251,12 +261,11 @@ jobs:
           for attempt in 1 2 3 4 5 6; do
             have=$(curl -sS --fail "https://pypi.org/pypi/$PROJECT/${TAG#v}/json" |
               jq -r '.urls[] | "\(.filename) sha256:\(.digests.sha256)"' | sort) || have=
-            missing=$(comm -23 <(echo "$want") <(echo "$have"))
-            [ -z "$missing" ] && exit 0
-            echo "Attempt $attempt: PyPI does not yet serve: $missing"
+            [ "$have" = "$want" ] && exit 0
+            echo "Attempt $attempt: PyPI serves:"; echo "$have"
             sleep 20
           done
-          echo "::error::PyPI does not serve these files with these digests: $missing"; exit 1
+          echo "::error::PyPI does not serve exactly these files:"; echo "$want"; exit 1
       - name: Attach distributions
         env:
           GH_TOKEN: ${{ github.token }}
