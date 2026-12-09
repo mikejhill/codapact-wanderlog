@@ -10,8 +10,12 @@ on:
         required: false
 permissions:
   contents: read
+env:
+  # Who opens and merges release PRs: app (the release App), pat, or github-token.
+  RELEASE_IDENTITY: app
 concurrency:
-  group: release
+  # A tag rebuild runs apart, so it never replaces a pending push's Release Please run.
+  group: ${{ inputs.tag && format('release-rebuild-{0}', inputs.tag) || 'release' }}
   cancel-in-progress: false
 jobs:
   version:
@@ -38,12 +42,17 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-issues: write
-      # Releases need the App: GITHUB_TOKEN release PRs start no checks and its merges no release.
-      - name: Require the release App
-        if: steps.app-token.outputs.token == ''
+      - name: Require the release identity
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          PAT: ${{ secrets.RELEASE_PLEASE_TOKEN }}
         run: |
-          echo "::error::release App not configured"
-          exit 1
+          case "$RELEASE_IDENTITY" in
+            app) [ -n "$APP_TOKEN" ] || { echo "::error::release App not configured: set RELEASE_APP_CLIENT_ID and RELEASE_APP_PRIVATE_KEY in environment main"; exit 1; } ;;
+            pat) [ -n "$PAT" ] || { echo "::error::RELEASE_PLEASE_TOKEN not configured in environment main"; exit 1; } ;;
+            github-token) ;;
+            *) echo "::error::RELEASE_IDENTITY must be app, pat, or github-token"; exit 1 ;;
+          esac
       - id: release
         uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         with:
@@ -97,6 +106,9 @@ jobs:
           status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" --jq .status)
           [ "$status" = ahead ] || [ "$status" = identical ] || {
             echo "::error::tag $TAG ($sha) is not on main"; exit 1; }
+          # Stop before PyPI if there is no GitHub release to attach the files to.
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName >/dev/null || {
+            echo "::error::no GitHub release for $TAG"; exit 1; }
           { echo "tag=$TAG"; echo "sha=$sha"; } >> "$GITHUB_OUTPUT"
   ci:
     needs: target
