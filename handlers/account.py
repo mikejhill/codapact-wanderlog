@@ -60,12 +60,12 @@ def not_logged_in(body: bytes) -> bool:
 
 
 def identity(fields: dict[str, str]) -> str:
-    """A digest naming which credential a cached session belongs to (no secret stored)."""
+    """Which credential a cached session belongs to: the account email, or a digest of
+    the login token (a random value, never stored as is). Passwords are not part of it:
+    a new password for the same account is still the same account."""
     if fields.get("login_token"):
-        material = "token:" + fields["login_token"]
-    else:
-        material = "password:" + fields.get("email", "").strip().lower() + "\0" + fields.get("password", "")
-    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+        return "token:" + hashlib.sha256(fields["login_token"].encode("utf-8")).hexdigest()
+    return "email:" + fields.get("email", "").strip().lower()
 
 
 @dataclass
