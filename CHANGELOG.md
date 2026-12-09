@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/mikejhill/codapact-wanderlog/compare/v0.1.0...v0.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* mask trip edit keys in verbose traces ([#3](https://github.com/mikejhill/codapact-wanderlog/issues/3)) ([efb0d5f](https://github.com/mikejhill/codapact-wanderlog/commit/efb0d5f57cbb5e8d7870bc7b45ac418e9b0a622e))
+
 ## 0.1.0 (2026-12-09)
 
 
