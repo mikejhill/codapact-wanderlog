@@ -307,7 +307,7 @@ FeaturedResponse = TypedDict(
     'success': NotRequired["bool"],
     'messages': NotRequired["list[str]"],
     'err_types': NotRequired["list[str]"],
-    'data': NotRequired["dict[str, Any]"],
+    'data': NotRequired["list[TripSummary]"],
     },
 )
 
@@ -317,7 +317,7 @@ FindCountryForIpResponse = TypedDict(
     'success': NotRequired["bool"],
     'messages': NotRequired["list[str]"],
     'err_types': NotRequired["list[str]"],
-    'data': NotRequired["dict[str, Any] | None"],
+    'data': NotRequired["str | None"],
     },
 )
 

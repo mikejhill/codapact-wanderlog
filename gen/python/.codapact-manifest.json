@@ -1,26 +1,26 @@
 {
-  "config_sha256": "bce1dab3084ee93bf52b3c52838e0dd03bb830021da8a3883c15b8df70cd4114",
+  "config_sha256": "032e1035eca696d1c35a63a8fe5f1fd4bed0bd45dd02b7b33459e15b8f4048c2",
   "files": {
-    "README.md": "6ceb5afde491953695ddd4b193f4a91e0b74181f244313ab5065a23d4e4c3d4e",
+    "README.md": "e4c3db282afb90e067699e3b12cb12612b2d497b231a4e2c5ceac9d9ebdcbb5e",
     "pyproject.toml": "c10fba8c5e0b1c8e7aab09e213ec406f255bb2a432907a8d62b239d2b8637852",
     "src/codapact_wanderlog/__init__.py": "b1d760879c1214911de25930dd7dac2399a8a8c323f7276d84ae80d2ad65acfb",
     "src/codapact_wanderlog/__main__.py": "c66f72e21443a96f151e35aebc1c0711090aaf3eff12540bb4e3f67c2f06bc1c",
     "src/codapact_wanderlog/_account.py": "36c6ecaac2db0df69cc1ed13b0e5d9ca9588c786b9e5081ce7776b7da5493992",
     "src/codapact_wanderlog/_envelope.py": "c76636531094fd2d2097851708b64ed9381d44a2d1689a76da292b1241b4bbc6",
-    "src/codapact_wanderlog/_model.json": "fff62c83dc0b56607dce0ef9f33d283310084124feaf19851e4148b37357c571",
+    "src/codapact_wanderlog/_model.json": "9ccd28af1e09173cd8c9634380ac382e3fc772a0bff6a2124a6681daaa3d6b29",
     "src/codapact_wanderlog/cli.py": "f87e4388d7ff73f6152bc960dd9c9d2cd0a9de486972b135f6302b19e8bf4b1d",
     "src/codapact_wanderlog/client.py": "b8f3831c87ba44c6784509356368d8c1405b347d868a3d3049be3d5577b3ea06",
     "src/codapact_wanderlog/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "src/codapact_wanderlog/skill/SKILL.md": "df85fecb86f6fb834eba966c3c688e3cf5b4e832689a1d55140362d12fd65f03",
-    "src/codapact_wanderlog/types.py": "cd4a37e6fc911954e17e21cdacdff9d9302d323598902f02264eb69126e72f0b",
-    "tests/e2e.json": "6db023bb40cf96b80ae683cabd64c4fc1871e30a7774521716a5094dcaf6e519",
+    "src/codapact_wanderlog/types.py": "b025c064db0be9c568388d810aa78bb2b4df98cebbc40266ea753f4d24fd906b",
+    "tests/e2e.json": "011eb87a5b82877c027f3bd262618fa9ba8ba1feed3c275839f4e573e9a9651f",
     "tests/test_e2e.py": "6266a5c43515d48f5c921edbe2c5acbaac4de28faab460a03c22abaceb879660"
   },
-  "generated_at": "2026-12-09T03:06:24Z",
+  "generated_at": "2026-12-09T03:21:19Z",
   "generator": "codapact/0.22.0",
   "source": {
     "location": "contracts/wanderlog.yaml",
-    "sha256": "c5ac1f8a3b19a6d8ab08fb8f1a0ab6ff5e7589522b479c7d382282ceecf77ee6",
+    "sha256": "320caa5cc68dc58bc87b2c5385be54e2bfb1ce3ae85452aa6e63c8f6ac9a9489",
     "type": "openapi"
   },
   "version": 1

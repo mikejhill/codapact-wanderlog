@@ -212,6 +212,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
       responses:
         '200':
@@ -394,6 +395,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
       responses:
         '200':
@@ -663,6 +665,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
       responses:
         '200':
@@ -1025,6 +1028,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       - name: clientSchemaVersion
@@ -1088,6 +1092,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       responses:
@@ -1120,6 +1125,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       responses:
@@ -1170,6 +1176,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       responses:
@@ -1225,6 +1232,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       responses:
@@ -1267,6 +1275,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       responses:
@@ -1306,6 +1315,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       responses:
@@ -1326,6 +1336,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       - name: clientSchemaVersion
@@ -1370,6 +1381,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       responses:
@@ -1412,6 +1424,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       requestBody:
@@ -1466,6 +1479,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       responses:
@@ -1503,6 +1517,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       requestBody:
@@ -1589,6 +1604,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       responses:
@@ -1624,6 +1640,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       - name: geoId
@@ -1661,6 +1678,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
       responses:
         '200':
@@ -1703,6 +1721,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       requestBody:
@@ -1751,6 +1770,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       - name: sectionId
@@ -1822,6 +1842,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       - name: sectionId
@@ -1961,6 +1982,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       responses:
@@ -1999,6 +2021,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       requestBody:
@@ -2050,6 +2073,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       requestBody:
@@ -2093,6 +2117,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       requestBody:
@@ -2137,6 +2162,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       requestBody:
@@ -2184,6 +2210,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       responses:
@@ -2225,6 +2252,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
       requestBody:
@@ -2556,8 +2584,9 @@ paths:
                     items:
                       type: string
                   data:
-                    type: object
-                    additionalProperties: true
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
                 additionalProperties: true
       security:
       - cookie: []
@@ -2846,6 +2875,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
         description: Google place id
       requestBody:
@@ -2965,6 +2995,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
       responses:
         '200':
@@ -3005,6 +3036,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
       responses:
         '200':
@@ -3335,8 +3367,8 @@ paths:
                       type: string
                   data:
                     anyOf:
-                    - type: object
-                      additionalProperties: true
+                    - type: string
+                      description: Two-letter country code
                     - type: 'null'
                 additionalProperties: true
       security:
@@ -3389,6 +3421,7 @@ paths:
         in: path
         schema:
           type: string
+          minLength: 1
         required: true
       responses:
         '200':

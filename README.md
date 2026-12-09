@@ -13,7 +13,7 @@ Generated from this exact contract; regenerating it with the same Codapact versi
 | API | [Wanderlog](https://wanderlog.com/) |
 | Contract | OpenAPI [`contracts/wanderlog.yaml`](https://github.com/mikejhill/codapact-wanderlog/blob/HEAD/contracts/wanderlog.yaml) |
 | Version | `2.193` |
-| SHA-256 | `c5ac1f8a3b19a6d8ab08fb8f1a0ab6ff5e7589522b479c7d382282ceecf77ee6` |
+| SHA-256 | `320caa5cc68dc58bc87b2c5385be54e2bfb1ce3ae85452aa6e63c8f6ac9a9489` |
 | Generator | [Codapact](https://github.com/mikejhill/codapact) `0.22.0` |
 
 ## Run

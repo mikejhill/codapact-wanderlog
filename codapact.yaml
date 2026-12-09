@@ -102,10 +102,10 @@ readme:
 e2e:
   # Live tier (WANDERLOG_E2E_LIVE=1): read-only, safe on any account.
   scenarios:
-    - {name: destinations without signing in, run: [geo, autocomplete, Lisbon], auth: none, expect: {not_empty: ["data[0].id"]}}
+    - {name: destinations without signing in, run: [geo, autocomplete, Lisbon], auth: none, expect: {not_empty: [data.0.id]}}
     - {name: signed-in account, run: [account, get-current-user], auth: required, expect: {not_empty: [user.id]}}
     - {name: own trips, run: [trips, list], auth: required, expect: {contains: {success: true}}}
-    - {name: anonymous trips list is an auth error, run: [trips, list], auth: none, expect: {exit: 3}}
+    - {name: anonymous trips list is an auth error, run: [trips, list], auth: none, env: {WANDERLOG_ACCOUNT_LOGIN_TOKEN: "", WANDERLOG_ACCOUNT_PASSWORD: ""}, expect: {exit: 3}}
 targets:
   - name: python
     output: gen/python
