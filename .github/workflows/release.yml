@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to rebuild and publish (for example v0.1.0); empty runs Release Please
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -11,13 +16,12 @@ concurrency:
 jobs:
   version:
     # Repository and publisher setup must be completed before enabling releases.
-    if: vars.RELEASES_ENABLED == 'true'
+    if: vars.RELEASES_ENABLED == 'true' && !inputs.tag
     runs-on: ubuntu-latest
     # Holds RELEASE_APP_PRIVATE_KEY; its branch policy releases it only to runs on main.
     environment: main
     permissions:
       contents: write
-      actions: write
       pull-requests: write
       issues: write
     outputs:
@@ -34,55 +38,97 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-issues: write
+      # Releases need the App: GITHUB_TOKEN release PRs start no checks and its merges no release.
+      - name: Require the release App
+        if: steps.app-token.outputs.token == ''
+        run: |
+          echo "::error::release App not configured"
+          exit 1
       - id: release
         uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         with:
-          token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
-      # Pushes made with GITHUB_TOKEN start no pull_request workflows, and GitHub holds
-      # CodeQL for approval on such pull requests. Dispatching is allowed, and the
-      # required CodeQL results for the release branch's head come from this run.
-      - name: Start CI and CodeQL for release pull request
-        # With the App token, the release PR already triggers them itself.
-        if: steps.release.outputs.prs_created == 'true'
+      # Opt-in: the release PR merges itself, as the release App, once its required
+      # checks pass. A merge made with GITHUB_TOKEN would not start this workflow, so
+      # nothing would build the release.
+      - name: Arm auto-merge on the release PR
+        if: vars.RELEASE_AUTO_MERGE == 'true'
+        # Optional: a failure here must not fail the job that gates this run's release.
+        continue-on-error: true
+        env:
+          BOT_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR_JSON: ${{ steps.release.outputs.pr }}
+        run: |
+          export GH_TOKEN=$BOT_TOKEN
+          repo=$GITHUB_REPOSITORY
+          # Only the PR Release Please reported in this run; never guess.
+          number=$(jq -r 'select(type == "object") | .number // empty' <<< "${PR_JSON:-null}" 2>/dev/null || true)
+          [ -z "$number" ] && { echo "No release PR reported by this run"; exit 0; }
+          # Use a linear merge method the repository allows.
+          method=$(gh api "repos/$repo" --jq 'if .allow_squash_merge then "--squash" elif .allow_rebase_merge then "--rebase" else "" end')
+          [ -z "$method" ] && { echo "::warning::Neither squash nor rebase merging is enabled"; exit 0; }
+          gh pr merge "$number" --repo "$repo" --auto "$method"
+  target:
+    needs: version
+    if: >-
+      always() && vars.RELEASES_ENABLED == 'true' && github.ref == 'refs/heads/main' &&
+      (needs.version.outputs.created == 'true' || inputs.tag != '')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+      sha: ${{ steps.resolve.outputs.sha }}
+    steps:
+      # The tag can point at an earlier merge than this run's commit: a newer push can
+      # replace a waiting run, and Release Please then tags the earlier merge. Release
+      # exactly the commit the tag points at, never this run's commit.
+      - name: Resolve the release tag
+        id: resolve
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_JSON: ${{ steps.release.outputs.pr }}
-          HAS_RELEASE_TOKEN: ${{ steps.app-token.outputs.token != '' }}
+          TAG: ${{ needs.version.outputs.tag || inputs.tag }}
         run: |
-          if [ "$HAS_RELEASE_TOKEN" = true ]; then exit 0; fi
-          branch=$(jq -r '.headBranchName' <<< "$PR_JSON")
-          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
-          gh workflow run codeql.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::not a release tag: $TAG"; exit 1; }
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$TAG" --jq .sha)
+          # A rebuild publishes only a tag that is already part of main.
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" --jq .status)
+          [ "$status" = ahead ] || [ "$status" = identical ] || {
+            echo "::error::tag $TAG ($sha) is not on main"; exit 1; }
+          { echo "tag=$TAG"; echo "sha=$sha"; } >> "$GITHUB_OUTPUT"
   ci:
-    needs: version
-    if: needs.version.outputs.created == 'true'
+    needs: target
+    if: always() && needs.target.result == 'success'
     uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository] -- portable local reuse
     with:
       # Exactly the commit the tag points at; the build job checks that too.
-      ref: ${{ github.sha }}
+      ref: ${{ needs.target.outputs.sha }}
     permissions:
       contents: read
   build:
-    needs: [version, ci]
+    needs: [target, ci]
+    if: always() && needs.target.result == 'success' && needs.ci.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ needs.version.outputs.tag }}
+          ref: ${{ needs.target.outputs.sha }}
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
         with:
           enable-cache: false
-      # CI above tested this run's commit; publish only if the tag points at that commit.
+      # CI above tested the tag's commit; publish only that commit.
       - name: Require the tag to be the tested commit
+        env:
+          TESTED: ${{ needs.target.outputs.sha }}
         run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || {
-            echo "::error::tag $(git rev-parse HEAD) is not the tested commit $GITHUB_SHA"; exit 1; }
+          test "$(git rev-parse HEAD)" = "$TESTED" || {
+            echo "::error::checkout $(git rev-parse HEAD) is not the tested commit $TESTED"; exit 1; }
       - name: Version must match tag
         env:
-          TAG: ${{ needs.version.outputs.tag }}
+          TAG: ${{ needs.target.outputs.tag }}
         run: >-
           python3 -c 'import os, tomllib; from pathlib import Path;
           version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"];
@@ -95,7 +141,8 @@ jobs:
           path: dist/
           if-no-files-found: error
   publish:
-    needs: [version, build]
+    needs: [target, build]
+    if: always() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -119,5 +166,5 @@ jobs:
       - name: Attach distributions
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.version.outputs.tag }}
+          TAG: ${{ needs.target.outputs.tag }}
         run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
