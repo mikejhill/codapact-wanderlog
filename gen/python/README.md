@@ -75,6 +75,14 @@ when Wanderlog changes its app. Use it for your own account and trips.
 
 Every response is HTTP 200: failures come back as `success: false` with `errTypes`.
 The CLI turns those into errors (exit 3 for `notLoggedIn`, exit 1 otherwise).
+The Python client does the same with the envelope hook:
+
+```python
+from codapact_wanderlog import Client
+from codapact_wanderlog._envelope import EnvelopeHook
+
+client = Client(hooks=[EnvelopeHook()])
+```
 
 ## Sign-in
 

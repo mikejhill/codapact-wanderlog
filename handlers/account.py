@@ -48,7 +48,7 @@ def not_logged_in(body: bytes) -> bool:
     Either Wanderlog's ``notLoggedIn`` failure, or ``GET /api/user`` answering
     ``{"success": true, "user": null}``.
     """
-    if len(body) > 4096 or (b"notLoggedIn" not in body and b"null" not in body):
+    if len(body) > 65536 or (b"notLoggedIn" not in body and b"null" not in body):
         return False
     data = _json(body)
     if not isinstance(data, dict):
