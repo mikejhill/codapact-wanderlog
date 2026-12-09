@@ -306,6 +306,9 @@
         {
           "name": "username",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -577,6 +580,9 @@
         {
           "name": "query",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -966,6 +972,9 @@
         {
           "name": "username",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -1383,6 +1392,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -1464,6 +1476,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -1525,6 +1540,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -1587,6 +1605,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -1649,6 +1670,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -1710,6 +1734,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -1773,6 +1800,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -1840,6 +1870,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -1911,6 +1944,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -1977,6 +2013,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2044,6 +2083,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2109,6 +2151,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2233,6 +2278,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2298,6 +2346,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2365,6 +2416,9 @@
         {
           "name": "journal_key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2432,6 +2486,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2511,6 +2568,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2597,6 +2657,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2787,6 +2850,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2854,6 +2920,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2926,6 +2995,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -2999,6 +3071,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -3071,6 +3146,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -3139,6 +3217,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -3205,6 +3286,9 @@
           "docs": "Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)",
           "name": "key",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -4191,6 +4275,9 @@
           "docs": "Google place id",
           "name": "place_id",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -4316,6 +4403,9 @@
         {
           "name": "query",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -4377,6 +4467,9 @@
         {
           "name": "query",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -4927,6 +5020,9 @@
         {
           "name": "query",
           "type": {
+            "constraints": {
+              "min_length": 1
+            },
             "kind": "primitive",
             "scalar": "string"
           }
@@ -6461,11 +6557,11 @@
           "name": "data",
           "required": false,
           "type": {
-            "kind": "map",
-            "value": {
-              "kind": "primitive",
-              "scalar": "any"
-            }
+            "item": {
+              "kind": "ref",
+              "name": "TripSummary"
+            },
+            "kind": "list"
           }
         }
       ],
@@ -6510,11 +6606,8 @@
           "required": false,
           "type": {
             "inner": {
-              "kind": "map",
-              "value": {
-                "kind": "primitive",
-                "scalar": "any"
-              }
+              "kind": "primitive",
+              "scalar": "string"
             },
             "kind": "nullable"
           }
@@ -8183,6 +8276,7 @@
       "name": "GetTripPlannerPageResponse"
     },
     {
+      "docs": "`tripPlan` (the trip document, see the TripPlan schema), `resources`, `guideResources`, `settings`; keys as Wanderlog names them, matching json0 paths.",
       "fields": [
         {
           "name": "success",
@@ -8190,78 +8284,6 @@
           "type": {
             "kind": "primitive",
             "scalar": "boolean"
-          }
-        },
-        {
-          "name": "messages",
-          "required": false,
-          "type": {
-            "item": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "list"
-          }
-        },
-        {
-          "name": "err_types",
-          "required": false,
-          "type": {
-            "item": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "list"
-          },
-          "wire_name": "errTypes"
-        },
-        {
-          "name": "trip_plan",
-          "required": false,
-          "type": {
-            "kind": "ref",
-            "name": "TripPlan"
-          },
-          "wire_name": "tripPlan"
-        },
-        {
-          "name": "resources",
-          "required": false,
-          "type": {
-            "kind": "map",
-            "value": {
-              "kind": "primitive",
-              "scalar": "any"
-            }
-          }
-        },
-        {
-          "name": "guide_resources",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "map",
-              "value": {
-                "kind": "primitive",
-                "scalar": "any"
-              }
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "guideResources"
-        },
-        {
-          "name": "settings",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "map",
-              "value": {
-                "kind": "primitive",
-                "scalar": "any"
-              }
-            },
-            "kind": "nullable"
           }
         }
       ],
@@ -8424,65 +8446,6 @@
       ],
       "kind": "record",
       "name": "IsUsernameTakenResponse"
-    },
-    {
-      "fields": [
-        {
-          "name": "options",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "map",
-              "value": {
-                "kind": "primitive",
-                "scalar": "any"
-              }
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "budget",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "map",
-              "value": {
-                "kind": "primitive",
-                "scalar": "any"
-              }
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "journal",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "map",
-              "value": {
-                "kind": "primitive",
-                "scalar": "any"
-              }
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "sections",
-          "required": false,
-          "type": {
-            "item": {
-              "kind": "ref",
-              "name": "Section"
-            },
-            "kind": "list"
-          }
-        }
-      ],
-      "kind": "record",
-      "name": "Itinerary"
     },
     {
       "docs": "One json0 operation component. `p` is the path into the trip document (e.g. [\"itinerary\",\"sections\",1,\"blocks\",0]); `li`/`ld` insert/delete a list item, `lm` moves it, `oi`/`od` insert/delete an object key, `t` + `o` apply a subtype (`text0` for the title, `rich-text` Quill deltas for notes).",
@@ -10623,117 +10586,6 @@
       "name": "SearchUsersResponse"
     },
     {
-      "docs": "`type`: normal, textOnly, flights, rentalCars, lodging...; `mode`: placeList or dayPlan. Blocks are places, checklists, notes, flights, rental cars.",
-      "fields": [
-        {
-          "name": "id",
-          "required": false,
-          "type": {
-            "kind": "primitive",
-            "scalar": "integer"
-          }
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": {
-            "kind": "primitive",
-            "scalar": "string"
-          }
-        },
-        {
-          "name": "mode",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "date",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "heading",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "text",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "map",
-              "value": {
-                "kind": "primitive",
-                "scalar": "any"
-              }
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "place_marker_color",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "placeMarkerColor"
-        },
-        {
-          "name": "place_marker_icon",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "placeMarkerIcon"
-        },
-        {
-          "name": "blocks",
-          "required": false,
-          "type": {
-            "inner": {
-              "item": {
-                "kind": "map",
-                "value": {
-                  "kind": "primitive",
-                  "scalar": "any"
-                }
-              },
-              "kind": "list"
-            },
-            "kind": "nullable"
-          }
-        }
-      ],
-      "kind": "record",
-      "name": "Section"
-    },
-    {
       "fields": [
         {
           "name": "user_ids_to_follow",
@@ -10832,239 +10684,16 @@
       "name": "SetTripDestinationResponse"
     },
     {
-      "docs": "The whole trip document (the ShareDB `TripPlans` document). Edit it with `trips apply-ops` using json0 paths into this structure.",
-      "fields": [
-        {
-          "name": "id",
-          "required": false,
-          "type": {
-            "kind": "primitive",
-            "scalar": "integer"
-          }
-        },
-        {
-          "name": "user_id",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "integer"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "userId"
-        },
-        {
-          "name": "key",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "edit_key",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "editKey"
-        },
-        {
-          "name": "view_key",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "viewKey"
-        },
-        {
-          "name": "suggest_key",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "suggestKey"
-        },
-        {
-          "name": "journal_key",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "journalKey"
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "privacy",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "title",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "author_blurb",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "authorBlurb"
-        },
-        {
-          "name": "start_date",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "startDate"
-        },
-        {
-          "name": "end_date",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "string"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "endDate"
-        },
-        {
-          "name": "days",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "integer"
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "place_count",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "integer"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "placeCount"
-        },
-        {
-          "name": "schema_version",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "primitive",
-              "scalar": "integer"
-            },
-            "kind": "nullable"
-          },
-          "wire_name": "schemaVersion"
-        },
-        {
-          "name": "contributors",
-          "required": false,
-          "type": {
-            "inner": {
-              "item": {
-                "kind": "map",
-                "value": {
-                  "kind": "primitive",
-                  "scalar": "any"
-                }
-              },
-              "kind": "list"
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "editors",
-          "required": false,
-          "type": {
-            "inner": {
-              "item": {
-                "kind": "map",
-                "value": {
-                  "kind": "primitive",
-                  "scalar": "any"
-                }
-              },
-              "kind": "list"
-            },
-            "kind": "nullable"
-          }
-        },
-        {
-          "name": "itinerary",
-          "required": false,
-          "type": {
-            "inner": {
-              "kind": "ref",
-              "name": "Itinerary"
-            },
-            "kind": "nullable"
-          }
+      "docs": "The whole trip document (the ShareDB `TripPlans` document): id, key, editKey, viewKey, title, privacy, startDate, endDate, days, itinerary{options, budget, journal, sections[{id, type, mode, date, heading, text, blocks[]}]}. Its keys are left exactly as Wanderlog names them, because `edit apply-ops` paths use those names.",
+      "kind": "alias",
+      "name": "TripPlan",
+      "target": {
+        "kind": "map",
+        "value": {
+          "kind": "primitive",
+          "scalar": "any"
         }
-      ],
-      "kind": "record",
-      "name": "TripPlan"
+      }
     },
     {
       "docs": "One row of a trip list. `key` is the trip's edit key, used by every trip command.",

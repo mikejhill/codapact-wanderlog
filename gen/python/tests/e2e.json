@@ -1487,9 +1487,13 @@
   "scenarios": [
     {
       "auth": "none",
+      "env": {
+        "WANDERLOG_ACCOUNT_LOGIN_TOKEN": "",
+        "WANDERLOG_ACCOUNT_PASSWORD": ""
+      },
       "expect": {
         "not_empty": [
-          "data[0].id"
+          "data.0.id"
         ]
       },
       "name": "destinations without signing in",
@@ -1527,6 +1531,10 @@
     },
     {
       "auth": "none",
+      "env": {
+        "WANDERLOG_ACCOUNT_LOGIN_TOKEN": "",
+        "WANDERLOG_ACCOUNT_PASSWORD": ""
+      },
       "expect": {
         "exit": 3
       },

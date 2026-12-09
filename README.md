@@ -13,7 +13,7 @@ Generated from this exact contract; regenerating it with the same Codapact versi
 | API | [Wanderlog](https://wanderlog.com/) |
 | Contract | OpenAPI [`contracts/wanderlog.yaml`](https://github.com/mikejhill/codapact-wanderlog/blob/HEAD/contracts/wanderlog.yaml) |
 | Version | `2.193` |
-| SHA-256 | `c5ac1f8a3b19a6d8ab08fb8f1a0ab6ff5e7589522b479c7d382282ceecf77ee6` |
+| SHA-256 | `d6b399a2906752e3a8dac9d4ddbd8dc3985b407211de47feaddac881f5f312bc` |
 | Generator | [Codapact](https://github.com/mikejhill/codapact) `0.22.0` |
 
 ## Run
@@ -42,7 +42,7 @@ Save once in the OS keyring with `uvx codapact-wanderlog auth login`, or set per
 ```console
 uvx codapact-wanderlog trips list -o table
 uvx codapact-wanderlog trips get KEY --query tripPlan.itinerary.sections[].heading
-uvx codapact-wanderlog geo autocomplete Lisbon --query 'data[0].id'
+uvx codapact-wanderlog --query 'data[0].id' geo autocomplete Lisbon
 uvx codapact-wanderlog trips create --geo-ids GEO_ID --title 'Lisbon long weekend' --start-date 2027-05-01 --end-date 2027-05-04
 uvx codapact-wanderlog edit apply-ops KEY --ops '[{"p":["title"],"t":"text0","o":[{"p":0,"i":"Spring: "}]}]'
 uvx codapact-wanderlog describe --brief   # every command, for scripts and agents
@@ -75,6 +75,14 @@ when Wanderlog changes its app. Use it for your own account and trips.
 
 Every response is HTTP 200: failures come back as `success: false` with `errTypes`.
 The CLI turns those into errors (exit 3 for `notLoggedIn`, exit 1 otherwise).
+The Python client does the same with the envelope hook:
+
+```python
+from codapact_wanderlog import Client
+from codapact_wanderlog._envelope import EnvelopeHook
+
+client = Client(hooks=[EnvelopeHook()])
+```
 
 ## Sign-in
 
@@ -117,7 +125,8 @@ tabs update live.
 | Add a checklist item | `{"p":[...,"items",N],"li":{"id":<random int>,"checked":false,"text":{"ops":[{"insert":"Passport\n"}]}}}` |
 | Set a section note | `{"p":["itinerary","sections",S,"text"],"t":"rich-text","o":[{"insert":"Book ahead\n"}]}` |
 
-Paths use list positions, so read the trip right before writing. New block, section,
+Paths use Wanderlog's own key names, exactly as `trips get` prints them under
+`tripPlan`, and list positions, so read the trip right before writing. New block, section,
 expense and item ids are random integers you choose. For places, `edit add-places`
 and `edit remove-places` are simpler: get the place with `places get-details`.
 

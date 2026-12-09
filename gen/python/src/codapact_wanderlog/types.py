@@ -10,7 +10,7 @@ from typing import (
     TypedDict,
 )
 
-__all__ = ['AddChecklistSectionBody', 'AddChecklistSectionResponse', 'AddCollaboratorBody', 'AddCollaboratorResponse', 'AddCommentBody', 'AddCommentResponse', 'AddPlacesBody', 'AddPlacesBodyDuplicatePlaceAction', 'AddPlacesBodyPlacesItem', 'AddPlacesResponse', 'Airline', 'Airport', 'ApplyOpsBody', 'ApplyOpsResponse', 'AutocompletePlacesResponse', 'AutocompleteResponse', 'AutofillDayBody', 'AutofillDayResponse', 'BrowseGuidesResponse', 'CreateGuideFromTripResponse', 'CreateLoginTokenResponse', 'CreateShareKeyBody', 'CreateShareKeyResponse', 'CreateTripBody', 'CreateTripBodyPrivacy', 'CreateTripBodyType', 'CreateTripResponse', 'CreateTripResponseData', 'DeleteCommentResponse', 'DeleteTripResponse', 'EditCommentBody', 'EditCommentResponse', 'Failure', 'FeaturedResponse', 'FindCountryForIpResponse', 'Geo', 'GetAssistantChatResponse', 'GetCurrentUserResponse', 'GetDiscountInfoResponse', 'GetDistinctionResponse', 'GetExplorePageResponse', 'GetFeedResponse', 'GetFollowingStateBody', 'GetFollowingStateResponse', 'GetGeoDetailsResponse', 'GetGeoResponse', 'GetGlobalConfigResponse', 'GetHomeResponse', 'GetJournalResponse', 'GetLatestSubscriptionPriceResponse', 'GetLeaderboardResponse', 'GetLikesBody', 'GetLikesResponse', 'GetMostRecentlyEditedResponse', 'GetMyProfileResponse', 'GetNotificationSettingsResponse', 'GetPlaceCardResponse', 'GetPlaceDetailsResponse', 'GetPlacePhotosBody', 'GetPlacePhotosResponse', 'GetPlaceResponse', 'GetPlaceSnippetsResponse', 'GetPlacesMetadataResponse', 'GetProfileResponse', 'GetSessionPreferencesResponse', 'GetSubscriptionInfoResponse', 'GetTripPlannerPageResponse', 'GetTripResponse', 'InviteBody', 'InviteResponse', 'IsUpdateRequiredResponse', 'IsUsernameTakenResponse', 'Itinerary', 'Json0Op', 'Json0OpPItem', 'LikeTripBody', 'LikeTripResponse', 'ListAirlinesResponse', 'ListCommentVotersResponse', 'ListCommentsResponse', 'ListCountriesResponse', 'ListCountriesResponseDataItem', 'ListFollowedWhoVisitedResponse', 'ListFollowsResponse', 'ListForwardedEmailsResponse', 'ListFriendsTripsResponse', 'ListGuidesForDestinationResponse', 'ListInvitesResponse', 'ListItinerariesResponse', 'ListLinkedEmailsResponse', 'ListNotificationsResponse', 'ListRecentlyViewedResponse', 'ListTripImagesResponse', 'ListTripPlacesResponse', 'ListTripPlacesResponseData', 'ListTripSectionsResponse', 'ListTripSectionsResponseDataItem', 'ListTripsResponse', 'ListWithGuidesResponse', 'MarkNotificationsReadBody', 'MarkNotificationsReadResponse', 'Notification', 'Ok', 'PlaceDetails', 'PlaceMetadata', 'PurgeBody', 'PurgeResponse', 'RecommendPlacesBody', 'RecommendPlacesBodyInputOption1', 'RecommendPlacesBodyInputOption1Type', 'RecommendPlacesResponse', 'RegisterViewResponse', 'RemoveCollaboratorBody', 'RemoveCollaboratorResponse', 'RemovePlacesBody', 'RemovePlacesResponse', 'RestoreBody', 'RestoreResponse', 'SearchAirportsResponse', 'SearchResponse', 'SearchUsersResponse', 'Section', 'SetFollowingBody', 'SetFollowingResponse', 'SetTripDestinationResponse', 'TripPlan', 'TripSummary', 'UpdateNotificationSettingsBody', 'UpdateNotificationSettingsResponse', 'UpdateTripViewSettingsBody', 'UpdateTripViewSettingsBodySettings', 'UpdateTripViewSettingsResponse', 'User', 'UserSummary']
+__all__ = ['AddChecklistSectionBody', 'AddChecklistSectionResponse', 'AddCollaboratorBody', 'AddCollaboratorResponse', 'AddCommentBody', 'AddCommentResponse', 'AddPlacesBody', 'AddPlacesBodyDuplicatePlaceAction', 'AddPlacesBodyPlacesItem', 'AddPlacesResponse', 'Airline', 'Airport', 'ApplyOpsBody', 'ApplyOpsResponse', 'AutocompletePlacesResponse', 'AutocompleteResponse', 'AutofillDayBody', 'AutofillDayResponse', 'BrowseGuidesResponse', 'CreateGuideFromTripResponse', 'CreateLoginTokenResponse', 'CreateShareKeyBody', 'CreateShareKeyResponse', 'CreateTripBody', 'CreateTripBodyPrivacy', 'CreateTripBodyType', 'CreateTripResponse', 'CreateTripResponseData', 'DeleteCommentResponse', 'DeleteTripResponse', 'EditCommentBody', 'EditCommentResponse', 'Failure', 'FeaturedResponse', 'FindCountryForIpResponse', 'Geo', 'GetAssistantChatResponse', 'GetCurrentUserResponse', 'GetDiscountInfoResponse', 'GetDistinctionResponse', 'GetExplorePageResponse', 'GetFeedResponse', 'GetFollowingStateBody', 'GetFollowingStateResponse', 'GetGeoDetailsResponse', 'GetGeoResponse', 'GetGlobalConfigResponse', 'GetHomeResponse', 'GetJournalResponse', 'GetLatestSubscriptionPriceResponse', 'GetLeaderboardResponse', 'GetLikesBody', 'GetLikesResponse', 'GetMostRecentlyEditedResponse', 'GetMyProfileResponse', 'GetNotificationSettingsResponse', 'GetPlaceCardResponse', 'GetPlaceDetailsResponse', 'GetPlacePhotosBody', 'GetPlacePhotosResponse', 'GetPlaceResponse', 'GetPlaceSnippetsResponse', 'GetPlacesMetadataResponse', 'GetProfileResponse', 'GetSessionPreferencesResponse', 'GetSubscriptionInfoResponse', 'GetTripPlannerPageResponse', 'GetTripResponse', 'InviteBody', 'InviteResponse', 'IsUpdateRequiredResponse', 'IsUsernameTakenResponse', 'Json0Op', 'Json0OpPItem', 'LikeTripBody', 'LikeTripResponse', 'ListAirlinesResponse', 'ListCommentVotersResponse', 'ListCommentsResponse', 'ListCountriesResponse', 'ListCountriesResponseDataItem', 'ListFollowedWhoVisitedResponse', 'ListFollowsResponse', 'ListForwardedEmailsResponse', 'ListFriendsTripsResponse', 'ListGuidesForDestinationResponse', 'ListInvitesResponse', 'ListItinerariesResponse', 'ListLinkedEmailsResponse', 'ListNotificationsResponse', 'ListRecentlyViewedResponse', 'ListTripImagesResponse', 'ListTripPlacesResponse', 'ListTripPlacesResponseData', 'ListTripSectionsResponse', 'ListTripSectionsResponseDataItem', 'ListTripsResponse', 'ListWithGuidesResponse', 'MarkNotificationsReadBody', 'MarkNotificationsReadResponse', 'Notification', 'Ok', 'PlaceDetails', 'PlaceMetadata', 'PurgeBody', 'PurgeResponse', 'RecommendPlacesBody', 'RecommendPlacesBodyInputOption1', 'RecommendPlacesBodyInputOption1Type', 'RecommendPlacesResponse', 'RegisterViewResponse', 'RemoveCollaboratorBody', 'RemoveCollaboratorResponse', 'RemovePlacesBody', 'RemovePlacesResponse', 'RestoreBody', 'RestoreResponse', 'SearchAirportsResponse', 'SearchResponse', 'SearchUsersResponse', 'SetFollowingBody', 'SetFollowingResponse', 'SetTripDestinationResponse', 'TripPlan', 'TripSummary', 'UpdateNotificationSettingsBody', 'UpdateNotificationSettingsResponse', 'UpdateTripViewSettingsBody', 'UpdateTripViewSettingsBodySettings', 'UpdateTripViewSettingsResponse', 'User', 'UserSummary']
 
 AddChecklistSectionBody = TypedDict(
     'AddChecklistSectionBody',
@@ -307,7 +307,7 @@ FeaturedResponse = TypedDict(
     'success': NotRequired["bool"],
     'messages': NotRequired["list[str]"],
     'err_types': NotRequired["list[str]"],
-    'data': NotRequired["dict[str, Any]"],
+    'data': NotRequired["list[TripSummary]"],
     },
 )
 
@@ -317,7 +317,7 @@ FindCountryForIpResponse = TypedDict(
     'success': NotRequired["bool"],
     'messages': NotRequired["list[str]"],
     'err_types': NotRequired["list[str]"],
-    'data': NotRequired["dict[str, Any] | None"],
+    'data': NotRequired["str | None"],
     },
 )
 
@@ -655,14 +655,9 @@ GetTripResponse = TypedDict(
     'GetTripResponse',
     {
     'success': NotRequired["bool"],
-    'messages': NotRequired["list[str]"],
-    'err_types': NotRequired["list[str]"],
-    'trip_plan': NotRequired["TripPlan"],
-    'resources': NotRequired["dict[str, Any]"],
-    'guide_resources': NotRequired["dict[str, Any] | None"],
-    'settings': NotRequired["dict[str, Any] | None"],
     },
 )
+"""`tripPlan` (the trip document, see the TripPlan schema), `resources`, `guideResources`, `settings`; keys as Wanderlog names them, matching json0 paths."""
 
 InviteBody = TypedDict(
     'InviteBody',
@@ -698,16 +693,6 @@ IsUsernameTakenResponse = TypedDict(
     'messages': NotRequired["list[str]"],
     'err_types': NotRequired["list[str]"],
     'data': NotRequired["bool"],
-    },
-)
-
-Itinerary = TypedDict(
-    'Itinerary',
-    {
-    'options': NotRequired["dict[str, Any] | None"],
-    'budget': NotRequired["dict[str, Any] | None"],
-    'journal': NotRequired["dict[str, Any] | None"],
-    'sections': NotRequired["list[Section]"],
     },
 )
 
@@ -1167,22 +1152,6 @@ SearchUsersResponse = TypedDict(
     },
 )
 
-Section = TypedDict(
-    'Section',
-    {
-    'id': NotRequired["int"],
-    'type': NotRequired["str"],
-    'mode': NotRequired["str | None"],
-    'date': NotRequired["str | None"],
-    'heading': NotRequired["str | None"],
-    'text': NotRequired["dict[str, Any] | None"],
-    'place_marker_color': NotRequired["str | None"],
-    'place_marker_icon': NotRequired["str | None"],
-    'blocks': NotRequired["list[dict[str, Any]] | None"],
-    },
-)
-"""`type`: normal, textOnly, flights, rentalCars, lodging...; `mode`: placeList or dayPlan. Blocks are places, checklists, notes, flights, rental cars."""
-
 SetFollowingBody = TypedDict(
     'SetFollowingBody',
     {
@@ -1209,31 +1178,8 @@ SetTripDestinationResponse = TypedDict(
     },
 )
 
-TripPlan = TypedDict(
-    'TripPlan',
-    {
-    'id': NotRequired["int"],
-    'user_id': NotRequired["int | None"],
-    'key': NotRequired["str | None"],
-    'edit_key': NotRequired["str | None"],
-    'view_key': NotRequired["str | None"],
-    'suggest_key': NotRequired["str | None"],
-    'journal_key': NotRequired["str | None"],
-    'type': NotRequired["str | None"],
-    'privacy': NotRequired["str | None"],
-    'title': NotRequired["str | None"],
-    'author_blurb': NotRequired["str | None"],
-    'start_date': NotRequired["str | None"],
-    'end_date': NotRequired["str | None"],
-    'days': NotRequired["int | None"],
-    'place_count': NotRequired["int | None"],
-    'schema_version': NotRequired["int | None"],
-    'contributors': NotRequired["list[dict[str, Any]] | None"],
-    'editors': NotRequired["list[dict[str, Any]] | None"],
-    'itinerary': NotRequired["Itinerary | None"],
-    },
-)
-"""The whole trip document (the ShareDB `TripPlans` document). Edit it with `trips apply-ops` using json0 paths into this structure."""
+type TripPlan = dict[str, Any]
+"""The whole trip document (the ShareDB `TripPlans` document): id, key, editKey, viewKey, title, privacy, startDate, endDate, days, itinerary{options, budget, journal, sections[{id, type, mode, date, heading, text, blocks[]}]}. Its keys are left exactly as Wanderlog names them, because `edit apply-ops` paths use those names."""
 
 TripSummary = TypedDict(
     'TripSummary',

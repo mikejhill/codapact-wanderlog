@@ -14,6 +14,7 @@ answers ``notLoggedIn`` the plugin signs in again once and the call is resent.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from typing import Any
@@ -24,6 +25,9 @@ from codapact.runtime.errors import AuthError
 
 SCHEME = "account"
 COOKIE = "connect.sid"
+TRUSTED = "https://wanderlog.com"
+"""The only origin a password, login token or the session it buys is ever sent to."""
+FIELDS = ("email", "password", "login_token")
 
 
 def _origin(url: str) -> str:
@@ -39,16 +43,38 @@ def _json(body: bytes) -> Any:
 
 
 def not_logged_in(body: bytes) -> bool:
-    """Whether a response body is Wanderlog's ``notLoggedIn`` failure."""
-    if b"notLoggedIn" not in body or len(body) > 4096:
+    """Whether a body says the session is not signed in.
+
+    Either Wanderlog's ``notLoggedIn`` failure, or ``GET /api/user`` answering
+    ``{"success": true, "user": null}``.
+    """
+    if len(body) > 65536 or (b"notLoggedIn" not in body and b"null" not in body):
         return False
     data = _json(body)
-    return isinstance(data, dict) and data.get("success") is False and "notLoggedIn" in (data.get("errTypes") or [])
+    if not isinstance(data, dict):
+        return False
+    if data.get("success") is False:
+        return "notLoggedIn" in (data.get("errTypes") or [])
+    return data.get("success") is True and "user" in data and data["user"] is None
+
+
+def identity(fields: dict[str, str]) -> str:
+    """Which credential a cached session belongs to: the account email, or a digest of
+    the login token (a random value, never stored as is). Passwords are not part of it:
+    a new password for the same account is still the same account."""
+    if fields.get("login_token"):
+        return "token:" + hashlib.sha256(fields["login_token"].encode("utf-8")).hexdigest()
+    return "email:" + fields.get("email", "").strip().lower()
 
 
 @dataclass
 class AccountLogin:
-    """Authenticator for the ``account`` scheme."""
+    """Authenticator for the ``account`` scheme.
+
+    Sessions are cached per credential (``identity``) under one store entry, so
+    switching between accounts or tokens never reuses another one's session, and a
+    session is only ever sent to https://wanderlog.com.
+    """
 
     context: AuthContext
     fields: dict[str, str]
@@ -57,9 +83,18 @@ class AccountLogin:
     def key(self) -> str:
         return self.context.session_key(SCHEME)
 
+    @property
+    def identity(self) -> str:
+        return identity(self.fields)
+
     def authenticate(self, request: HttpRequest, scheme: Any) -> HttpRequest:
         origin = _origin(request.url)
-        session = self._cached(origin) or self._login(origin)
+        if origin != TRUSTED:
+            raise AuthError(
+                f"the {SCHEME} sign-in only sends credentials and its session to {TRUSTED}, "
+                f"not {origin}"
+            )
+        session = self._cached() or self._login()
         headers = dict(request.headers)
         existing = headers.pop("Cookie", None) or headers.pop("cookie", None)
         jar = f"{COOKIE}={session}"
@@ -70,21 +105,32 @@ class AccountLogin:
         return response.status == 200 and not_logged_in(response.body)
 
     def refresh(self, scheme: Any) -> bool:
-        saved = self.context.store.load(self.key) or {}
-        origin = str(saved.get("origin") or "")
-        self.context.store.delete(self.key)
-        if not origin:
-            return False
-        self._login(origin)
+        self._forget()
+        self._login()
         return True
 
-    def _cached(self, origin: str) -> str | None:
+    def _sessions(self) -> dict[str, Any]:
         saved = self.context.store.load(self.key) or {}
-        if saved.get("origin") == origin and saved.get("cookie"):
-            return str(saved["cookie"])
+        sessions = saved.get("sessions")
+        return dict(sessions) if isinstance(sessions, dict) else {}
+
+    def _cached(self) -> str | None:
+        entry = self._sessions().get(self.identity)
+        if isinstance(entry, dict) and entry.get("cookie"):
+            return str(entry["cookie"])
         return None
 
-    def _login(self, origin: str) -> str:
+    def _remember(self, cookie: str) -> None:
+        sessions = self._sessions()  # re-read: another process may have added its own
+        sessions[self.identity] = {"cookie": cookie}
+        self.context.store.save(self.key, {"origin": TRUSTED, "sessions": sessions})
+
+    def _forget(self) -> None:
+        sessions = self._sessions()
+        if sessions.pop(self.identity, None) is not None:
+            self.context.store.save(self.key, {"origin": TRUSTED, "sessions": sessions})
+
+    def _login(self) -> str:
         token = self.fields.get("login_token")
         if token:
             path, payload = "/api/user/loginToken/login", {"loginToken": token}
@@ -103,7 +149,7 @@ class AccountLogin:
             raise AuthError(_missing(self.context))
         request = HttpRequest(
             "POST",
-            origin + path,
+            TRUSTED + path,
             {"Content-Type": "application/json", "Accept": "application/json"},
             json.dumps(payload).encode("utf-8"),
         )
@@ -119,8 +165,31 @@ class AccountLogin:
         cookie = response_cookies(response).get(COOKIE)
         if not cookie:
             raise AuthError("Wanderlog accepted the sign-in but sent no session cookie")
-        self.context.store.save(self.key, {"origin": origin, "cookie": cookie})
+        self._remember(cookie)
         return cookie
+
+
+def credentials(context: AuthContext) -> dict[str, str]:
+    """One complete credential from one source.
+
+    The environment wins as a whole when it holds a login token or an email and password;
+    otherwise the login saved by ``auth login``. Values are never mixed across sources,
+    so a saved token cannot pair with an email from the environment.
+    """
+    prefix = f"{context.env_prefix}_{SCHEME.upper()}_"
+    environ = {name: context.environ.get(prefix + name.upper(), "") for name in FIELDS}
+    if environ["login_token"]:
+        return {"login_token": environ["login_token"]}
+    if environ["email"] and environ["password"]:
+        return {"email": environ["email"], "password": environ["password"]}
+    if any(environ.values()):
+        return {}  # a partial set in the environment: refuse rather than mix with saved values
+    saved = context.fields(SCHEME, required=False)
+    if saved.get("login_token"):
+        return {"login_token": saved["login_token"]}
+    if saved.get("email") and saved.get("password"):
+        return {"email": saved["email"], "password": saved["password"]}
+    return {}
 
 
 def _missing(context: AuthContext) -> str:
@@ -133,7 +202,5 @@ def _missing(context: AuthContext) -> str:
 
 def provider(context: AuthContext) -> dict[str, AccountLogin]:
     """Offer the ``account`` authenticator once an email+password or a login token is set."""
-    fields = context.fields(SCHEME, required=False)
-    if fields.get("login_token") or (fields.get("email") and fields.get("password")):
-        return {SCHEME: AccountLogin(context, fields)}
-    return {}
+    fields = credentials(context)
+    return {SCHEME: AccountLogin(context, fields)} if fields else {}
