@@ -1052,30 +1052,9 @@ paths:
                 properties:
                   success:
                     type: boolean
-                  messages:
-                    type: array
-                    items:
-                      type: string
-                  errTypes:
-                    type: array
-                    items:
-                      type: string
-                  tripPlan:
-                    $ref: '#/components/schemas/TripPlan'
-                  resources:
-                    type: object
-                    additionalProperties: true
-                  guideResources:
-                    anyOf:
-                    - type: object
-                      additionalProperties: true
-                    - type: 'null'
-                  settings:
-                    anyOf:
-                    - type: object
-                      additionalProperties: true
-                    - type: 'null'
                 additionalProperties: true
+                description: '`tripPlan` (the trip document, see the TripPlan schema), `resources`, `guideResources`,
+                  `settings`; keys as Wanderlog names them, matching json0 paths.'
       security:
       - cookie: []
       - browser: []
@@ -3754,155 +3733,11 @@ components:
       description: One row of a trip list. `key` is the trip's edit key, used by every trip command.
     TripPlan:
       type: object
-      properties:
-        id:
-          type: integer
-        userId:
-          anyOf:
-          - type: integer
-          - type: 'null'
-        key:
-          anyOf:
-          - type: string
-          - type: 'null'
-        editKey:
-          anyOf:
-          - type: string
-          - type: 'null'
-        viewKey:
-          anyOf:
-          - type: string
-          - type: 'null'
-        suggestKey:
-          anyOf:
-          - type: string
-          - type: 'null'
-        journalKey:
-          anyOf:
-          - type: string
-          - type: 'null'
-        type:
-          anyOf:
-          - type: string
-          - type: 'null'
-        privacy:
-          anyOf:
-          - type: string
-          - type: 'null'
-        title:
-          anyOf:
-          - type: string
-          - type: 'null'
-        authorBlurb:
-          anyOf:
-          - type: string
-          - type: 'null'
-        startDate:
-          anyOf:
-          - type: string
-          - type: 'null'
-        endDate:
-          anyOf:
-          - type: string
-          - type: 'null'
-        days:
-          anyOf:
-          - type: integer
-          - type: 'null'
-        placeCount:
-          anyOf:
-          - type: integer
-          - type: 'null'
-        schemaVersion:
-          anyOf:
-          - type: integer
-          - type: 'null'
-        contributors:
-          anyOf:
-          - type: array
-            items:
-              type: object
-              additionalProperties: true
-          - type: 'null'
-        editors:
-          anyOf:
-          - type: array
-            items:
-              type: object
-              additionalProperties: true
-          - type: 'null'
-        itinerary:
-          anyOf:
-          - $ref: '#/components/schemas/Itinerary'
-          - type: 'null'
       additionalProperties: true
-      description: The whole trip document (the ShareDB `TripPlans` document). Edit it with `trips apply-ops`
-        using json0 paths into this structure.
-    Itinerary:
-      type: object
-      properties:
-        options:
-          anyOf:
-          - type: object
-            additionalProperties: true
-          - type: 'null'
-        budget:
-          anyOf:
-          - type: object
-            additionalProperties: true
-          - type: 'null'
-        journal:
-          anyOf:
-          - type: object
-            additionalProperties: true
-          - type: 'null'
-        sections:
-          type: array
-          items:
-            $ref: '#/components/schemas/Section'
-      additionalProperties: true
-    Section:
-      type: object
-      properties:
-        id:
-          type: integer
-        type:
-          type: string
-        mode:
-          anyOf:
-          - type: string
-          - type: 'null'
-        date:
-          anyOf:
-          - type: string
-          - type: 'null'
-        heading:
-          anyOf:
-          - type: string
-          - type: 'null'
-        text:
-          anyOf:
-          - type: object
-            additionalProperties: true
-          - type: 'null'
-        placeMarkerColor:
-          anyOf:
-          - type: string
-          - type: 'null'
-        placeMarkerIcon:
-          anyOf:
-          - type: string
-          - type: 'null'
-        blocks:
-          anyOf:
-          - type: array
-            items:
-              type: object
-              additionalProperties: true
-          - type: 'null'
-      additionalProperties: true
-      description: '`type`: normal, textOnly, flights, rentalCars, lodging...; `mode`: placeList or dayPlan.
-        Blocks are places, checklists, notes, flights, rental cars.'
+      description: 'The whole trip document (the ShareDB `TripPlans` document): id, key, editKey, viewKey,
+        title, privacy, startDate, endDate, days, itinerary{options, budget, journal, sections[{id, type,
+        mode, date, heading, text, blocks[]}]}. Its keys are left exactly as Wanderlog names them, because
+        `edit apply-ops` paths use those names.'
     Geo:
       type: object
       properties:

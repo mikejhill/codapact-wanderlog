@@ -13,7 +13,7 @@ Generated from this exact contract; regenerating it with the same Codapact versi
 | API | [Wanderlog](https://wanderlog.com/) |
 | Contract | OpenAPI [`contracts/wanderlog.yaml`](https://github.com/mikejhill/codapact-wanderlog/blob/HEAD/contracts/wanderlog.yaml) |
 | Version | `2.193` |
-| SHA-256 | `320caa5cc68dc58bc87b2c5385be54e2bfb1ce3ae85452aa6e63c8f6ac9a9489` |
+| SHA-256 | `d6b399a2906752e3a8dac9d4ddbd8dc3985b407211de47feaddac881f5f312bc` |
 | Generator | [Codapact](https://github.com/mikejhill/codapact) `0.22.0` |
 
 ## Run
@@ -117,7 +117,8 @@ tabs update live.
 | Add a checklist item | `{"p":[...,"items",N],"li":{"id":<random int>,"checked":false,"text":{"ops":[{"insert":"Passport\n"}]}}}` |
 | Set a section note | `{"p":["itinerary","sections",S,"text"],"t":"rich-text","o":[{"insert":"Book ahead\n"}]}` |
 
-Paths use list positions, so read the trip right before writing. New block, section,
+Paths use Wanderlog's own key names, exactly as `trips get` prints them under
+`tripPlan`, and list positions, so read the trip right before writing. New block, section,
 expense and item ids are random integers you choose. For places, `edit add-places`
 and `edit remove-places` are simpler: get the place with `places get-details`.
 

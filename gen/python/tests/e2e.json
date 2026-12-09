@@ -1487,6 +1487,10 @@
   "scenarios": [
     {
       "auth": "none",
+      "env": {
+        "WANDERLOG_ACCOUNT_LOGIN_TOKEN": "",
+        "WANDERLOG_ACCOUNT_PASSWORD": ""
+      },
       "expect": {
         "not_empty": [
           "data.0.id"

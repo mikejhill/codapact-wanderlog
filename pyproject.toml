@@ -35,7 +35,7 @@ dev = ["codapact[keyring,browser]==0.22.0", "pytest>=8"]
 [tool.uv.build-backend]
 module-name = "codapact_wanderlog"
 module-root = "gen/python/src"
-source-include = ["gen/python/tests/**", "codapact.yaml", "contracts/**", "handlers/**", "tests/**"]
+source-include = ["gen/python/tests/**", "codapact.yaml", "contracts/**", "handlers/**", "scripts/**", "tests/**"]
 
 [tool.pytest.ini_options]
 testpaths = ["gen/python/tests", "tests"]

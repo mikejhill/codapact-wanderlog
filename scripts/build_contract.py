@@ -101,58 +101,17 @@ SCHEMAS = {
         },
         description="One row of a trip list. `key` is the trip's edit key, used by every trip command.",
     ),
-    "TripPlan": obj(
-        {
-            "id": INT,
-            "userId": nullable(INT),
-            "key": nullable(STR),
-            "editKey": nullable(STR),
-            "viewKey": nullable(STR),
-            "suggestKey": nullable(STR),
-            "journalKey": nullable(STR),
-            "type": nullable(STR),
-            "privacy": nullable(STR),
-            "title": nullable(STR),
-            "authorBlurb": nullable(STR),
-            "startDate": nullable(STR),
-            "endDate": nullable(STR),
-            "days": nullable(INT),
-            "placeCount": nullable(INT),
-            "schemaVersion": nullable(INT),
-            "contributors": nullable(arr(OBJ)),
-            "editors": nullable(arr(OBJ)),
-            "itinerary": nullable(ref("Itinerary")),
-        },
-        description=(
-            "The whole trip document (the ShareDB `TripPlans` document). Edit it with "
-            "`trips apply-ops` using json0 paths into this structure."
+    "TripPlan": {
+        "type": "object",
+        "additionalProperties": True,
+        "description": (
+            "The whole trip document (the ShareDB `TripPlans` document): id, key, editKey, "
+            "viewKey, title, privacy, startDate, endDate, days, itinerary{options, budget, "
+            "journal, sections[{id, type, mode, date, heading, text, blocks[]}]}. Its keys "
+            "are left exactly as Wanderlog names them, because `edit apply-ops` paths use "
+            "those names."
         ),
-    ),
-    "Itinerary": obj(
-        {
-            "options": nullable(OBJ),
-            "budget": nullable(OBJ),
-            "journal": nullable(OBJ),
-            "sections": arr(ref("Section")),
-        }
-    ),
-    "Section": obj(
-        {
-            "id": INT,
-            "type": STR,
-            "mode": nullable(STR),
-            "date": nullable(STR),
-            "heading": nullable(STR),
-            "text": nullable(OBJ),
-            "placeMarkerColor": nullable(STR),
-            "placeMarkerIcon": nullable(STR),
-            "blocks": nullable(arr(OBJ)),
-        },
-        description=(
-            "`type`: normal, textOnly, flights, rentalCars, lodging...; `mode`: placeList or "
-            "dayPlan. Blocks are places, checklists, notes, flights, rental cars."
-        ),
-    ),
+    },
     "Geo": obj(
         {
             "id": INT,
@@ -344,7 +303,9 @@ op("post", "/api/tripPlans", "createTrip", "trips", "Create a trip plan",
 op("get", "/api/tripPlans/{key}", "getTrip", "trips", "A whole trip: itinerary, places, budget, checklists",
    params=[KEY, P("clientSchemaVersion", schema=INT, default=2, description="Trip schema the client understands"),
            P("registerView", schema=BOOL, description="Count this as a view")],
-   resp=env({"tripPlan": ref("TripPlan"), "resources": OBJ, "guideResources": nullable(OBJ), "settings": nullable(OBJ)}),
+   resp=obj({"success": BOOL}, description=(
+       "`tripPlan` (the trip document, see the TripPlan schema), `resources`, "
+       "`guideResources`, `settings`; keys as Wanderlog names them, matching json0 paths.")),
    auth="optional",
    description="Works without signing in when you have the key: a trip key grants access by itself.")
 op("delete", "/api/tripPlans/{key}", "deleteTrip", "trips", "Move a trip to the trash",

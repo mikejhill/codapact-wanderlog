@@ -14,6 +14,7 @@ answers ``notLoggedIn`` the plugin signs in again once and the call is resent.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from typing import Any
@@ -24,6 +25,10 @@ from codapact.runtime.errors import AuthError
 
 SCHEME = "account"
 COOKIE = "connect.sid"
+TRUSTED = "https://wanderlog.com"
+"""The only origin a password or login token is ever sent to."""
+TRUSTED_VARIABLE = "WANDERLOG_ACCOUNT_ORIGIN"
+"""Override for a Wanderlog staging host; must be HTTPS."""
 
 
 def _origin(url: str) -> str:
@@ -39,11 +44,28 @@ def _json(body: bytes) -> Any:
 
 
 def not_logged_in(body: bytes) -> bool:
-    """Whether a response body is Wanderlog's ``notLoggedIn`` failure."""
-    if b"notLoggedIn" not in body or len(body) > 4096:
+    """Whether a body says the session is not signed in.
+
+    Either Wanderlog's ``notLoggedIn`` failure, or ``GET /api/user`` answering
+    ``{"success": true, "user": null}``.
+    """
+    if len(body) > 4096 or (b"notLoggedIn" not in body and b'"user":null' not in body):
         return False
     data = _json(body)
-    return isinstance(data, dict) and data.get("success") is False and "notLoggedIn" in (data.get("errTypes") or [])
+    if not isinstance(data, dict):
+        return False
+    if data.get("success") is False:
+        return "notLoggedIn" in (data.get("errTypes") or [])
+    return data.get("success") is True and "user" in data and data["user"] is None
+
+
+def identity(fields: dict[str, str]) -> str:
+    """A digest naming which credential a cached session belongs to (no secret stored)."""
+    if fields.get("login_token"):
+        material = "token:" + fields["login_token"]
+    else:
+        material = "password:" + fields.get("email", "").strip().lower() + "\0" + fields.get("password", "")
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
 
 @dataclass
@@ -80,11 +102,23 @@ class AccountLogin:
 
     def _cached(self, origin: str) -> str | None:
         saved = self.context.store.load(self.key) or {}
-        if saved.get("origin") == origin and saved.get("cookie"):
+        if saved.get("origin") == origin and saved.get("identity") == identity(self.fields) and saved.get("cookie"):
             return str(saved["cookie"])
         return None
 
+    def _trusted(self) -> str:
+        configured = (self.context.environ.get(TRUSTED_VARIABLE) or TRUSTED).rstrip("/")
+        if not configured.startswith("https://"):
+            raise AuthError(f"{TRUSTED_VARIABLE} must be an https:// origin")
+        return configured
+
     def _login(self, origin: str) -> str:
+        trusted = self._trusted()
+        if origin != trusted:
+            raise AuthError(
+                f"the {SCHEME} sign-in only sends credentials to {trusted}, not {origin}; "
+                f"set {TRUSTED_VARIABLE} to sign in to another Wanderlog host"
+            )
         token = self.fields.get("login_token")
         if token:
             path, payload = "/api/user/loginToken/login", {"loginToken": token}
@@ -119,7 +153,7 @@ class AccountLogin:
         cookie = response_cookies(response).get(COOKIE)
         if not cookie:
             raise AuthError("Wanderlog accepted the sign-in but sent no session cookie")
-        self.context.store.save(self.key, {"origin": origin, "cookie": cookie})
+        self.context.store.save(self.key, {"origin": origin, "identity": identity(self.fields), "cookie": cookie})
         return cookie
 
 
