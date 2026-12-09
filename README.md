@@ -42,7 +42,7 @@ Save once in the OS keyring with `uvx codapact-wanderlog auth login`, or set per
 ```console
 uvx codapact-wanderlog trips list -o table
 uvx codapact-wanderlog trips get KEY --query tripPlan.itinerary.sections[].heading
-uvx codapact-wanderlog geo autocomplete Lisbon --query 'data[0].id'
+uvx codapact-wanderlog --query 'data[0].id' geo autocomplete Lisbon
 uvx codapact-wanderlog trips create --geo-ids GEO_ID --title 'Lisbon long weekend' --start-date 2027-05-01 --end-date 2027-05-04
 uvx codapact-wanderlog edit apply-ops KEY --ops '[{"p":["title"],"t":"text0","o":[{"p":0,"i":"Spring: "}]}]'
 uvx codapact-wanderlog describe --brief   # every command, for scripts and agents

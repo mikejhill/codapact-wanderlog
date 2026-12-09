@@ -51,7 +51,7 @@ def check(operation: Any, result: Any) -> Any:
 
 def _text_failure(text: str) -> dict[str, Any] | None:
     stripped = text.lstrip()
-    if not stripped.startswith("{") or '"success"' not in stripped[:200]:
+    if not stripped.startswith("{"):
         return None
     try:
         data = json.loads(stripped)
@@ -93,7 +93,7 @@ class Extension:
             "A trip `key` (16 characters, from `trips list`) grants access by itself: treat it "
             "like a password; `--verbose` traces show it in URLs. Trip edits go through "
             "`edit apply-ops` (json0 ops); run `trips get KEY` first so list positions are "
-            "current. Result keys are snake_case (`trip_plan`, `err_types`) in --query paths.",
+            "current. Result keys are snake_case in --query paths (`err_types`), except the trip document from `trips get`, which keeps Wanderlog's names (`tripPlan.itinerary.sections`) because apply-ops paths use them. --query indexes lists with [N].",
         ]
 
 

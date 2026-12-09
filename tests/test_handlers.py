@@ -68,11 +68,13 @@ class FakeHttp:
         return self.responses.pop(0)
 
 
-def _context(fields: dict[str, str], http: FakeHttp, store: MemoryTokenStore | None = None) -> SimpleNamespace:
+def _context(
+    fields: dict[str, str], http: FakeHttp, store: MemoryTokenStore | None = None, environ: dict[str, str] | None = None
+) -> SimpleNamespace:
     store = store or MemoryTokenStore()
     return SimpleNamespace(
         program="codapact-wanderlog",
-        environ={},
+        environ=environ or {},
         env_prefix="WANDERLOG",
         store=store,
         http=http,
@@ -151,7 +153,7 @@ def test_cached_session_is_bound_to_the_credential() -> None:
 def test_credentials_only_go_to_wanderlog() -> None:
     http = FakeHttp([_ok()])
     auth = account.provider(_context({"email": "a@example.com", "password": "pw"}, http))["account"]
-    with pytest.raises(AuthError, match="only sends credentials to https://wanderlog.com"):
+    with pytest.raises(AuthError, match="only sends credentials and its session to https://wanderlog.com"):
         auth.authenticate(HttpRequest("GET", "https://evil.example/api/user"), None)
     assert http.sent == []
 
@@ -160,3 +162,37 @@ def test_anonymous_current_user_counts_as_expired() -> None:
     auth = account.provider(_context({"login_token": "T" * 32}, FakeHttp([])))["account"]
     assert auth.expired(HttpResponse(200, {}, b'{"success":true,"user":null}'), None)
     assert not auth.expired(HttpResponse(200, {}, b'{"success":true,"user":{"id":1}}'), None)
+
+
+def test_environment_wins_as_a_whole() -> None:
+    saved = {"login_token": "A" * 32}
+    environ = {"WANDERLOG_ACCOUNT_EMAIL": "b@example.com", "WANDERLOG_ACCOUNT_PASSWORD": "pw"}
+    assert account.credentials(_context(saved, FakeHttp([]), environ=environ)) == {
+        "email": "b@example.com",
+        "password": "pw",
+    }
+    partial = {"WANDERLOG_ACCOUNT_EMAIL": "b@example.com"}
+    assert account.credentials(_context(saved, FakeHttp([]), environ=partial)) == {}
+    assert account.credentials(_context(saved, FakeHttp([]))) == {"login_token": "A" * 32}
+
+
+def test_switching_back_reuses_the_first_session() -> None:
+    store = MemoryTokenStore()
+    request = HttpRequest("GET", "https://wanderlog.com/api/user")
+    a = _context({"login_token": "A" * 32}, FakeHttp([_ok("alice")]), store)
+    account.provider(a)["account"].authenticate(request, None)
+    account.provider(_context({"login_token": "B" * 32}, FakeHttp([_ok("bob")]), store))["account"].authenticate(request, None)
+    again = FakeHttp([])
+    signed = account.provider(_context({"login_token": "A" * 32}, again, store))["account"].authenticate(request, None)
+    assert signed.headers["Cookie"] == "connect.sid=alice" and again.sent == []
+
+
+def test_spaced_anonymous_user_counts_as_expired() -> None:
+    auth = account.provider(_context({"login_token": "T" * 32}, FakeHttp([])))["account"]
+    assert auth.expired(HttpResponse(200, {}, b'{"success": true, "user": null}'), None)
+
+
+def test_late_success_flag_in_csv_failure() -> None:
+    body = '{"messages":["' + "x" * 300 + '"],"errTypes":["tripPlanNotFound"],"success":false}'
+    with pytest.raises(ApiError):
+        envelope.check(LIST_TRIPS, body)
