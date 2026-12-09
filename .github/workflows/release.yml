@@ -14,8 +14,7 @@ env:
   # Who opens and merges release PRs: app (the release App), pat, or github-token.
   RELEASE_IDENTITY: app
 concurrency:
-  # A tag rebuild runs apart, so it never replaces a pending push's Release Please run.
-  group: ${{ inputs.tag && format('release-rebuild-{0}', inputs.tag) || 'release' }}
+  group: release
   cancel-in-progress: false
 jobs:
   version:
@@ -118,8 +117,9 @@ jobs:
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::not a release tag: $TAG"; exit 1; }
           sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$TAG" --jq .sha)
-          # A rebuild publishes only a tag that is already part of main.
-          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" --jq .status)
+          # Publish only a tag on main; compare with main now, since Release Please
+          # reads main when it runs, which can be ahead of this run's commit.
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$sha...main" --jq .status)
           [ "$status" = ahead ] || [ "$status" = identical ] || {
             echo "::error::tag $TAG ($sha) is not on main"; exit 1; }
           # Stop before PyPI if there is no GitHub release to attach the files to.
@@ -130,9 +130,8 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             assets=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')
             [ "$assets" = 0 ] || { echo "::error::$TAG already has release assets"; exit 1; }
-            if curl -sfo /dev/null "https://pypi.org/pypi/${GITHUB_REPOSITORY#*/}/${TAG#v}/json"; then
-              echo "::error::$TAG is already on PyPI"; exit 1
-            fi
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/${GITHUB_REPOSITORY#*/}/${TAG#v}/json" || true)
+            [ "$code" = 404 ] || { echo "::error::$TAG may already be on PyPI (HTTP $code)"; exit 1; }
           fi
           { echo "tag=$TAG"; echo "sha=$sha"; } >> "$GITHUB_OUTPUT"
   ci:
