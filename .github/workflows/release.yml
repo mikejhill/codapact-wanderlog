@@ -215,7 +215,8 @@ jobs:
         run: |
           now=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$TAG" --jq .sha)
           [ "$now" = "$SHA" ] || { echo "::error::$TAG moved from $SHA to $now"; exit 1; }
-          assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '[.assets[] | {name, digest}]')
+          # A failed upload can leave an empty `starter` asset; the attach step replaces it.
+          assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '[.assets[] | select(.state == "uploaded") | {name, digest}]')
           code=$(curl -sS -o "$RUNNER_TEMP/pypi.json" -w '%{http_code}' "https://pypi.org/pypi/$PROJECT/${TAG#v}/json")
           case "$code" in
             200) pypi=$(jq '[.urls[] | {name: .filename, digest: ("sha256:" + .digests.sha256)}]' "$RUNNER_TEMP/pypi.json") ;;
@@ -238,6 +239,24 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
         with:
           skip-existing: true
+      # skip-existing does not compare bytes, so a file uploaded after the check above
+      # would pass silently. Attach nothing until PyPI serves exactly these files.
+      - name: Require PyPI to serve these files
+        env:
+          TAG: ${{ needs.target.outputs.tag }}
+          PROJECT: codapact-wanderlog
+        run: |
+          want=$(for f in dist/*.whl dist/*.tar.gz; do
+            echo "$(basename "$f") sha256:$(sha256sum "$f" | cut -d' ' -f1)"; done | sort)
+          for attempt in 1 2 3 4 5 6; do
+            have=$(curl -sS --fail "https://pypi.org/pypi/$PROJECT/${TAG#v}/json" |
+              jq -r '.urls[] | "\(.filename) sha256:\(.digests.sha256)"' | sort) || have=
+            missing=$(comm -23 <(echo "$want") <(echo "$have"))
+            [ -z "$missing" ] && exit 0
+            echo "Attempt $attempt: PyPI does not yet serve: $missing"
+            sleep 20
+          done
+          echo "::error::PyPI does not serve these files with these digests: $missing"; exit 1
       - name: Attach distributions
         env:
           GH_TOKEN: ${{ github.token }}
@@ -247,7 +266,11 @@ jobs:
           assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets')
           for f in dist/*; do
             name=$(basename "$f")
-            digest=$(jq -r --arg n "$name" '.[] | select(.name == $n) | .digest // "missing"' <<< "$assets")
+            # Remove an empty placeholder left by a failed upload, then upload again.
+            for id in $(jq -r --arg n "$name" '.[] | select(.name == $n and .state != "uploaded") | .id' <<< "$assets"); do
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$id"
+            done
+            digest=$(jq -r --arg n "$name" '.[] | select(.name == $n and .state == "uploaded") | .digest // "missing"' <<< "$assets")
             if [ -z "$digest" ]; then
               gh release upload "$TAG" "$f" --repo "$GITHUB_REPOSITORY"
             elif [[ "$name" == *.attestation ]]; then
