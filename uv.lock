@@ -79,7 +79,7 @@ keyring = [
 
 [[package]]
 name = "codapact-wanderlog"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "." }
 dependencies = [
     { name = "codapact", extra = ["browser", "keyring"] },

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/mikejhill/codapact-wanderlog/compare/v0.1.1...v0.1.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **release:** hand off tag rebuilds to a tag-ref run ([#5](https://github.com/mikejhill/codapact-wanderlog/issues/5)) ([890fe9b](https://github.com/mikejhill/codapact-wanderlog/commit/890fe9b183a452301ab022da0e6cfc9c38b15052))
+
 ## [0.1.1](https://github.com/mikejhill/codapact-wanderlog/compare/v0.1.0...v0.1.1) (2026-12-09)
 
 
