@@ -1028,9 +1028,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       - name: clientSchemaVersion
         in: query
         schema:
@@ -1071,9 +1073,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       responses:
         '200':
           description: 'OK (also failures: check `success`)'
@@ -1104,9 +1108,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       responses:
         '200':
           description: 'OK (also failures: check `success`)'
@@ -1155,9 +1161,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       responses:
         '200':
           description: 'OK (also failures: check `success`)'
@@ -1211,9 +1219,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       responses:
         '200':
           description: 'OK (also failures: check `success`)'
@@ -1254,9 +1264,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       responses:
         '200':
           description: 'OK (also failures: check `success`)'
@@ -1294,9 +1306,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       responses:
         '200':
           description: 'OK (also failures: check `success`)'
@@ -1315,9 +1329,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       - name: clientSchemaVersion
         in: query
         schema:
@@ -1360,9 +1376,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       responses:
         '200':
           description: 'OK (also failures: check `success`)'
@@ -1403,9 +1421,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       requestBody:
         required: true
         content:
@@ -1458,9 +1478,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       responses:
         '200':
           description: 'OK (also failures: check `success`)'
@@ -1496,9 +1518,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       requestBody:
         required: true
         content:
@@ -1583,9 +1607,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       responses:
         '200':
           description: 'OK (also failures: check `success`)'
@@ -1619,9 +1645,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       - name: geoId
         in: path
         schema:
@@ -1700,9 +1728,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       requestBody:
         required: true
         content:
@@ -1749,9 +1779,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       - name: sectionId
         in: path
         schema:
@@ -1821,9 +1853,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       - name: sectionId
         in: path
         schema:
@@ -1961,9 +1995,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       responses:
         '200':
           description: 'OK (also failures: check `success`)'
@@ -2000,9 +2036,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       requestBody:
         required: true
         content:
@@ -2052,9 +2090,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       requestBody:
         required: true
         content:
@@ -2096,9 +2136,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       requestBody:
         required: true
         content:
@@ -2141,9 +2183,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       requestBody:
         required: true
         content:
@@ -2189,9 +2233,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       responses:
         '200':
           description: 'OK (also failures: check `success`)'
@@ -2231,9 +2277,11 @@ paths:
         in: path
         schema:
           type: string
+          format: password
           minLength: 1
         required: true
-        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+        description: 'Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). It grants
+          access by itself: treat it like a password.'
       requestBody:
         required: true
         content:

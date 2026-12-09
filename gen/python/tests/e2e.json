@@ -1559,6 +1559,11 @@
       "wire": null
     },
     {
+      "fields": [
+        "email",
+        "password",
+        "login_token"
+      ],
       "kind": "custom",
       "location": null,
       "name": "account",
