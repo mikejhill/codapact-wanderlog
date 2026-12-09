@@ -206,7 +206,11 @@ def P(name, where="query", schema=STR, required=False, description=None, default
     return p
 
 
-KEY = P("key", "path", description="Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)")
+# A trip edit key grants read and edit access by itself, so it is a secret:
+# `format: password` makes `-v` traces mask it.
+KEY = P("key", "path", schema={**STR, "format": "password"},
+        description="Trip edit key (`key` in `trips list`; the 16-character id in the trip URL). "
+        "It grants access by itself: treat it like a password.")
 TRIP_ID = lambda req=True: P("tripPlanId", schema=INT, required=req, description="Numeric trip id (`id` in `trips list`)")  # noqa: E731
 
 OPS: list[dict] = []
