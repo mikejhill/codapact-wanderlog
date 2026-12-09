@@ -1,0 +1,4115 @@
+# Wanderlog web API, mapped from the wanderlog.com client (2.193). Hand-maintained.
+openapi: 3.1.0
+info:
+  title: Wanderlog
+  version: '2.193'
+  description: The JSON API behind wanderlog.com's web app (client 2.193, trip schema 2). Wanderlog does
+    not publish or support this API; it was mapped from the web client and may change without notice.
+    Every response is HTTP 200 with `success`; failures carry `errTypes` and `messages`.
+servers:
+- url: https://wanderlog.com
+tags:
+- name: account
+  description: Your account, preferences and login tokens
+- name: notifications
+  description: Notifications
+- name: users
+  description: 'Other travellers: search, follows, leaderboard'
+- name: profiles
+  description: Profiles and their trips; your trash
+- name: trips
+  description: 'Trip plans: list, create, read, delete'
+- name: edit
+  description: 'Change a trip: json0 operations, places, checklists'
+- name: sharing
+  description: Invitations, collaborators and share links
+- name: comments
+  description: Comments on trips and guides
+- name: trash
+  description: Restore or purge deleted trips
+- name: guides
+  description: Browse travel guides
+- name: places
+  description: Search places and read place details
+- name: geo
+  description: Destinations
+- name: flights
+  description: Airlines and airports
+- name: assistant
+  description: AI trip assistant
+- name: subscription
+  description: Wanderlog Pro
+security:
+- cookie: []
+- browser: []
+- account: []
+paths:
+  /api/user:
+    get:
+      operationId: getCurrentUser
+      tags:
+      - account
+      summary: The signed-in account
+      description: '`user` is null when the session is not signed in (the CLI reports that as an auth
+        error).'
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  user:
+                    anyOf:
+                    - $ref: '#/components/schemas/User'
+                    - type: 'null'
+                additionalProperties: true
+  /api/user/loginToken:
+    post:
+      operationId: createLoginToken
+      tags:
+      - account
+      summary: Create a one-time login token for another device
+      description: Exchanging the token signs another client in as you (`auth login --scheme account --field
+        ...`). Treat it as a password.
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: string
+                additionalProperties: true
+  /api/user/emails:
+    get:
+      operationId: listLinkedEmails
+      tags:
+      - account
+      summary: Mailboxes linked for forwarding reservations
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+  /api/user/notification/settings:
+    get:
+      operationId: getNotificationSettings
+      tags:
+      - account
+      summary: Notification settings
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: true
+                    - type: 'null'
+                additionalProperties: true
+    post:
+      operationId: updateNotificationSettings
+      tags:
+      - account
+      summary: Change notification settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                notificationSettings:
+                  type: object
+                  additionalProperties: true
+              additionalProperties: true
+              required:
+              - notificationSettings
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/user/isUsernameTaken/{username}:
+    get:
+      operationId: isUsernameTaken
+      tags:
+      - account
+      summary: Whether a username is taken
+      parameters:
+      - name: username
+        in: path
+        schema:
+          type: string
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: boolean
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/sessionStore:
+    get:
+      operationId: getSessionPreferences
+      tags:
+      - account
+      summary: Units, date, time and currency preferences
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/config/globalConfig:
+    get:
+      operationId: getGlobalConfig
+      tags:
+      - account
+      summary: Site-wide feature flags
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/user/notifications:
+    get:
+      operationId: listNotifications
+      tags:
+      - notifications
+      summary: Your notifications, newest first
+      parameters:
+      - name: offset
+        in: query
+        schema:
+          type: integer
+        description: '`nextOffset` from the previous page'
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Notification'
+                  nextOffset:
+                    anyOf:
+                    - type: integer
+                    - type: 'null'
+                additionalProperties: true
+  /api/user/notifications/markRead:
+    post:
+      operationId: markNotificationsRead
+      tags:
+      - notifications
+      summary: Mark notifications read
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                notificationIds:
+                  type: array
+                  items:
+                    type: integer
+              additionalProperties: true
+              required:
+              - notificationIds
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/user/autocomplete/{query}:
+    get:
+      operationId: searchUsers
+      tags:
+      - users
+      summary: Find users by name or username
+      parameters:
+      - name: query
+        in: path
+        schema:
+          type: string
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/UserSummary'
+                additionalProperties: true
+  /api/user/leaderboard:
+    get:
+      operationId: getLeaderboard
+      tags:
+      - users
+      summary: Most-travelled users
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  visitGeosLeaders:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/UserSummary'
+                  countriesLeaders:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/UserSummary'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/user/{userId}/follows:
+    get:
+      operationId: listFollows
+      tags:
+      - users
+      summary: Who a user follows and is followed by
+      parameters:
+      - name: userId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+  /api/user/following/list:
+    post:
+      operationId: getFollowingState
+      tags:
+      - users
+      summary: Whether you follow each of these users
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userIds:
+                  type: array
+                  items:
+                    type: integer
+              additionalProperties: true
+              required:
+              - userIds
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+  /api/user/following/visitedGeo/{geoId}:
+    get:
+      operationId: listFollowedWhoVisited
+      tags:
+      - users
+      summary: People you follow who visited a destination
+      parameters:
+      - name: geoId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+  /api/user/followingMultiple:
+    post:
+      operationId: setFollowing
+      tags:
+      - users
+      summary: Follow or unfollow users
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userIdsToFollow:
+                  type: array
+                  items:
+                    type: integer
+                following:
+                  type: boolean
+              additionalProperties: true
+              required:
+              - userIdsToFollow
+              - following
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/myProfile/:
+    get:
+      operationId: getMyProfile
+      tags:
+      - profiles
+      summary: Your profile, your trips and guides, and the trash
+      description: '`deleted` lists trips in the trash (restore with `trash restore`).'
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  profile:
+                    type: object
+                    additionalProperties: true
+                  tripPlans:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
+                  deleted:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
+                  visitGeos:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+  /api/tripPlans/profile/byUsername/{username}:
+    get:
+      operationId: getProfile
+      tags:
+      - profiles
+      summary: A user's public profile and trips
+      parameters:
+      - name: username
+        in: path
+        schema:
+          type: string
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  profile:
+                    type: object
+                    additionalProperties: true
+                  tripPlans:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/tripPlans:
+    get:
+      operationId: listTrips
+      tags:
+      - trips
+      summary: Your trips (plans and guides you own or edit)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
+                  recentlyOpened:
+                    anyOf:
+                    - type: array
+                      items:
+                        type: object
+                        additionalProperties: true
+                    - type: 'null'
+                additionalProperties: true
+    post:
+      operationId: createTrip
+      tags:
+      - trips
+      summary: Create a trip plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                geoIds:
+                  type: array
+                  items:
+                    type: integer
+                  description: Destination ids (`geo autocomplete`)
+                type:
+                  type: string
+                  enum:
+                  - plan
+                  - guide
+                  default: plan
+                title:
+                  anyOf:
+                  - type: string
+                  - type: 'null'
+                startDate:
+                  anyOf:
+                  - type: string
+                  - type: 'null'
+                  description: YYYY-MM-DD
+                endDate:
+                  anyOf:
+                  - type: string
+                  - type: 'null'
+                  description: YYYY-MM-DD
+                privacy:
+                  type: string
+                  enum:
+                  - public
+                  - friends
+                  - private
+                  default: friends
+                isMapEmbed:
+                  type: boolean
+                  default: false
+                initialMapsPlaceIds:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                initialSections:
+                  anyOf:
+                  - type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  - type: 'null'
+                  default: null
+                initialEmailId:
+                  anyOf:
+                  - type: integer
+                  - type: 'null'
+                  default: null
+                autogenerateItineraryOptions:
+                  anyOf:
+                  - type: object
+                    additionalProperties: true
+                  - type: 'null'
+                  default: null
+                language:
+                  type: string
+                  default: en
+              additionalProperties: true
+              required:
+              - geoIds
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    properties:
+                      key:
+                        type: string
+                      viewKey:
+                        type: string
+                      id:
+                        type: integer
+                      title:
+                        type: string
+                      createdSectionIds:
+                        type: array
+                        items:
+                          type: integer
+                    additionalProperties: true
+                additionalProperties: true
+  /api/tripPlans/home:
+    get:
+      operationId: getHome
+      tags:
+      - trips
+      summary: 'Home page: your trips, shared trips, guides'
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  ownTripPlans:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
+                  ownGuides:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
+                  friendsPrivateSharedTripPlans:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
+                  friendsTripPlans:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
+                  recommendedGuides:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
+                additionalProperties: true
+  /api/tripPlans/history:
+    get:
+      operationId: listRecentlyViewed
+      tags:
+      - trips
+      summary: Trips and guides you viewed recently
+      parameters:
+      - name: offset
+        in: query
+        schema:
+          type: integer
+        description: '`nextOffset` from the previous page'
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
+                  nextOffset:
+                    anyOf:
+                    - type: integer
+                    - type: 'null'
+                additionalProperties: true
+  /api/tripPlans/feed/v2:
+    get:
+      operationId: getFeed
+      tags:
+      - trips
+      summary: Activity feed (friends' trips, upcoming trip)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+  /api/tripPlans/feed/mostRecentlyEdited:
+    get:
+      operationId: getMostRecentlyEdited
+      tags:
+      - trips
+      summary: The trip you edited last
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    anyOf:
+                    - $ref: '#/components/schemas/TripSummary'
+                    - type: 'null'
+                additionalProperties: true
+  /api/tripPlans/friendsPlans:
+    get:
+      operationId: listFriendsTrips
+      tags:
+      - trips
+      summary: Trips by people you follow
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripSummary'
+                additionalProperties: true
+  /api/tripPlans/{key}:
+    get:
+      operationId: getTrip
+      tags:
+      - trips
+      summary: 'A whole trip: itinerary, places, budget, checklists'
+      description: 'Works without signing in when you have the key: a trip key grants access by itself.'
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      - name: clientSchemaVersion
+        in: query
+        schema:
+          type: integer
+          default: 2
+        description: Trip schema the client understands
+      - name: registerView
+        in: query
+        schema:
+          type: boolean
+        description: Count this as a view
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  tripPlan:
+                    $ref: '#/components/schemas/TripPlan'
+                  resources:
+                    type: object
+                    additionalProperties: true
+                  guideResources:
+                    anyOf:
+                    - type: object
+                      additionalProperties: true
+                    - type: 'null'
+                  settings:
+                    anyOf:
+                    - type: object
+                      additionalProperties: true
+                    - type: 'null'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+    delete:
+      operationId: deleteTrip
+      tags:
+      - trips
+      summary: Move a trip to the trash
+      description: Recoverable with `trash restore` until purged.
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/{key}/places:
+    get:
+      operationId: listTripPlaces
+      tags:
+      - trips
+      summary: Places in a trip, by section, with metadata
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    properties:
+                      sections:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                      placeMetadata:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/PlaceMetadata'
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/tripPlans/{key}/sections:
+    get:
+      operationId: listTripSections
+      tags:
+      - trips
+      summary: Section ids and headings (targets for adding places)
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        displayHeading:
+                          anyOf:
+                          - type: string
+                          - type: 'null'
+                        placeMarkerColor:
+                          anyOf:
+                          - type: string
+                          - type: 'null'
+                        type:
+                          type: string
+                      additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/tripPlans/{key}/images:
+    get:
+      operationId: listTripImages
+      tags:
+      - trips
+      summary: Images attached to a trip
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/tripPlans/{key}/forwardedEmails:
+    get:
+      operationId: listForwardedEmails
+      tags:
+      - trips
+      summary: Reservation emails forwarded to the trip
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+  /api/tripPlans/{key}/expensesAsCSV:
+    get:
+      operationId: exportExpenses
+      tags:
+      - trips
+      summary: Budget expenses as CSV
+      description: 'Columns: ID, Date, Expense, Amount, Currency, Category, Paid by, then one column per
+        traveller.'
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            text/csv:
+              schema:
+                type: string
+  /api/tripPlans/{key}/updateRequired:
+    get:
+      operationId: isUpdateRequired
+      tags:
+      - trips
+      summary: Whether a client schema is too old for the trip
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      - name: clientSchemaVersion
+        in: query
+        schema:
+          type: integer
+          default: 2
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: boolean
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/tripPlans/{key}/distinction:
+    get:
+      operationId: getDistinction
+      tags:
+      - trips
+      summary: A guide's badge
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: true
+                    - type: 'null'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/tripPlans/{key}/settings:
+    post:
+      operationId: updateTripViewSettings
+      tags:
+      - trips
+      summary: Your view settings for a trip (collapsed sections, currency)
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                settings:
+                  type: object
+                  properties:
+                    webCollapsedSections:
+                      type: object
+                      additionalProperties: true
+                    mobileCollapsedSections:
+                      type: object
+                      additionalProperties: true
+                    lastCurrencyCode:
+                      type: string
+                  additionalProperties: true
+              additionalProperties: true
+              required:
+              - settings
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/{key}/registerView:
+    post:
+      operationId: registerView
+      tags:
+      - trips
+      summary: Record a view of a trip or guide
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/tripPlans/{key}/like:
+    post:
+      operationId: likeTrip
+      tags:
+      - trips
+      summary: Like or unlike a guide
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                liked:
+                  type: boolean
+              additionalProperties: true
+              required:
+              - liked
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/likes:
+    post:
+      operationId: getLikes
+      tags:
+      - trips
+      summary: Your like state for several trips
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                keys:
+                  type: array
+                  items:
+                    type: string
+              additionalProperties: true
+              required:
+              - keys
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+  /api/tripPlans/{key}/createGuideFromTripPlan:
+    post:
+      operationId: createGuideFromTrip
+      tags:
+      - trips
+      summary: Copy a trip into a new guide
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+  /api/tripPlans/{key}/updateTripPlanGeo/{geoId}:
+    post:
+      operationId: setTripDestination
+      tags:
+      - trips
+      summary: Change a trip's main destination
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      - name: geoId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/viewOnlyJournal/{journalKey}:
+    get:
+      operationId: getJournal
+      tags:
+      - trips
+      summary: A trip's travel journal (read-only view)
+      parameters:
+      - name: journalKey
+        in: path
+        schema:
+          type: string
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/tripPlans/{key}/applyOps:
+    post:
+      operationId: applyOps
+      tags:
+      - edit
+      summary: Apply json0 operations to a trip document
+      description: 'The server applies the ops to the latest version of the trip and pushes them to open
+        browser tabs. Paths are positional: run `trips get` right before writing so indexes are current.
+        Examples: rename `[{"p":["title"],"t":"text0","o":[{"p":0,"i":"Day 1 "}]}]`; move a block `[{"p":["itinerary","sections",1,"blocks",3],"lm":0}]`.'
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ops:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Json0Op'
+              additionalProperties: true
+              required:
+              - ops
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/{key}/sections/{sectionId}/places:
+    post:
+      operationId: addPlaces
+      tags:
+      - edit
+      summary: Add places to a section
+      description: '`place` is the `data` of `places details` for a Google place id; `text` is an optional
+        Quill delta note.'
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      - name: sectionId
+        in: path
+        schema:
+          type: integer
+        required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                places:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      place:
+                        $ref: '#/components/schemas/PlaceDetails'
+                      text:
+                        anyOf:
+                        - type: object
+                          additionalProperties: true
+                        - type: 'null'
+                    additionalProperties: true
+                    required:
+                    - place
+                duplicatePlaceAction:
+                  type: string
+                  enum:
+                  - skip
+                  - add
+                  default: skip
+              additionalProperties: true
+              required:
+              - places
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  addedPlaceIds:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+    delete:
+      operationId: removePlaces
+      tags:
+      - edit
+      summary: Remove places from a section
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      - name: sectionId
+        in: path
+        schema:
+          type: integer
+        required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                placeIds:
+                  type: array
+                  items:
+                    type: string
+              additionalProperties: true
+              required:
+              - placeIds
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/checklistSection:
+    post:
+      operationId: addChecklistSection
+      tags:
+      - edit
+      summary: Add a checklist section to a trip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tripPlanId:
+                  type: integer
+                items:
+                  type: array
+                  items:
+                    type: string
+              additionalProperties: true
+              required:
+              - tripPlanId
+              - items
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/autofillDay:
+    post:
+      operationId: autofillDay
+      tags:
+      - edit
+      summary: Fill a day with suggested places
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tripPlanId:
+                  type: integer
+                sectionDate:
+                  type: string
+                geoId:
+                  type: integer
+                language:
+                  type: string
+                  default: en
+              additionalProperties: true
+              required:
+              - tripPlanId
+              - sectionDate
+              - geoId
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/{key}/invites:
+    get:
+      operationId: listInvites
+      tags:
+      - sharing
+      summary: Pending invitations to a trip
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+  /api/tripPlans/{key}/invite:
+    post:
+      operationId: invite
+      tags:
+      - sharing
+      summary: Invite people to edit a trip
+      description: Sends invitation emails.
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                invitees:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+                message:
+                  anyOf:
+                  - type: string
+                  - type: 'null'
+              additionalProperties: true
+              required:
+              - invitees
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/{key}/collaborator:
+    post:
+      operationId: addCollaborator
+      tags:
+      - sharing
+      summary: Add a collaborator by user id
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: integer
+              additionalProperties: true
+              required:
+              - userId
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+    delete:
+      operationId: removeCollaborator
+      tags:
+      - sharing
+      summary: Remove a collaborator
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: integer
+              additionalProperties: true
+              required:
+              - userId
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/{key}/shareKey:
+    post:
+      operationId: createShareKey
+      tags:
+      - sharing
+      summary: Create a share link key
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                permissions:
+                  type: string
+              additionalProperties: true
+              required:
+              - permissions
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+  /api/tripPlans/{key}/comments:
+    get:
+      operationId: listComments
+      tags:
+      - comments
+      summary: Comments on a trip or guide
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+    post:
+      operationId: addComment
+      tags:
+      - comments
+      summary: Comment on a trip or guide
+      parameters:
+      - name: key
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Trip edit key (`key` in `trips list`; the 16-character id in the trip URL)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                parentId:
+                  anyOf:
+                  - type: integer
+                  - type: 'null'
+              additionalProperties: true
+              required:
+              - text
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+  /api/comments/{commentId}:
+    post:
+      operationId: editComment
+      tags:
+      - comments
+      summary: Edit your comment
+      parameters:
+      - name: commentId
+        in: path
+        schema:
+          type: integer
+        required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+              additionalProperties: true
+              required:
+              - text
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+    delete:
+      operationId: deleteComment
+      tags:
+      - comments
+      summary: Delete your comment
+      parameters:
+      - name: commentId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/comments/{commentId}/voters:
+    get:
+      operationId: listCommentVoters
+      tags:
+      - comments
+      summary: Who voted on a comment
+      parameters:
+      - name: commentId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/tripPlans/restore:
+    post:
+      operationId: restore
+      tags:
+      - trash
+      summary: Restore trips from the trash
+      description: Trips in the trash are listed under `deleted` in `profiles get-my`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                keys:
+                  type: array
+                  items:
+                    type: string
+              additionalProperties: true
+              required:
+              - keys
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/deleteFromTrash:
+    post:
+      operationId: purge
+      tags:
+      - trash
+      summary: Permanently delete trips from the trash
+      description: Cannot be undone.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                keys:
+                  type: array
+                  items:
+                    type: string
+              additionalProperties: true
+              required:
+              - keys
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+  /api/tripPlans/browse/guides:
+    get:
+      operationId: browseGuides
+      tags:
+      - guides
+      summary: Popular guides and guide counts by destination
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/tripPlans/browse/guides/{geoId}:
+    get:
+      operationId: listGuidesForDestination
+      tags:
+      - guides
+      summary: Guides for a destination and nearby ones
+      parameters:
+      - name: geoId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/tripPlans/landingPage/guides:
+    get:
+      operationId: featured
+      tags:
+      - guides
+      summary: Featured guides
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/placesAPI/autocomplete/v2:
+    get:
+      operationId: autocompletePlaces
+      tags:
+      - places
+      summary: Search places by name near a point
+      description: Results carry `place_id`; get the full record with `places details`. `location` and
+        `radius` are required.
+      parameters:
+      - name: request
+        in: query
+        schema:
+          type: object
+          additionalProperties: true
+        required: true
+        description: 'JSON: {"input": "louvre", "sessiontoken": "<uuid>", "location": {"latitude": 48.86,
+          "longitude": 2.35}, "radius": 50000, "language": "en"}'
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/placesAPI/getPlaceDetails/v2:
+    get:
+      operationId: getPlaceDetails
+      tags:
+      - places
+      summary: Google place details by place id
+      parameters:
+      - name: placeId
+        in: query
+        schema:
+          type: string
+        required: true
+      - name: language
+        in: query
+        schema:
+          type: string
+          default: en
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    $ref: '#/components/schemas/PlaceDetails'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/placesAPI/getPlaceDetailsAndCardData:
+    get:
+      operationId: getPlaceCard
+      tags:
+      - places
+      summary: Place details plus Wanderlog's card data
+      parameters:
+      - name: placeId
+        in: query
+        schema:
+          type: string
+        required: true
+      - name: language
+        in: query
+        schema:
+          type: string
+          default: en
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/places/metadata:
+    get:
+      operationId: getPlacesMetadata
+      tags:
+      - places
+      summary: Wanderlog metadata for places in a list
+      parameters:
+      - name: placeIds
+        in: query
+        schema:
+          type: string
+        required: true
+        description: Comma-separated Google place ids
+      - name: listId
+        in: query
+        schema:
+          type: string
+        description: Trip id
+      - name: listType
+        in: query
+        schema:
+          type: string
+          default: tripPlan
+      - name: ensurePlaceDetailsAreFresh
+        in: query
+        schema:
+          type: boolean
+      - name: includeNeedsBooking
+        in: query
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PlaceMetadata'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/places/{placeId}:
+    get:
+      operationId: getPlace
+      tags:
+      - places
+      summary: 'A Wanderlog place page: reviews summary, tips, booking'
+      parameters:
+      - name: placeId
+        in: path
+        schema:
+          type: integer
+        required: true
+        description: Wanderlog place id (`id` in place metadata)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/places/snippets/{placeId}:
+    get:
+      operationId: getPlaceSnippets
+      tags:
+      - places
+      summary: Web snippets about a place
+      parameters:
+      - name: placeId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/placePhotos/{placeId}:
+    post:
+      operationId: getPlacePhotos
+      tags:
+      - places
+      summary: Photo URLs for a place
+      parameters:
+      - name: placeId
+        in: path
+        schema:
+          type: string
+        required: true
+        description: Google place id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                place:
+                  $ref: '#/components/schemas/PlaceDetails'
+              additionalProperties: true
+              required:
+              - place
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/recommendations/v2:
+    post:
+      operationId: recommendPlaces
+      tags:
+      - places
+      summary: Suggested places for a trip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tripPlanId:
+                  type: integer
+                geoId:
+                  type: integer
+                input:
+                  anyOf:
+                  - type: object
+                    properties:
+                      type:
+                        type: string
+                        enum:
+                        - bounds
+                      bounds:
+                        type: array
+                        items:
+                          type: number
+                    additionalProperties: true
+                  - type: 'null'
+                  default: null
+                excludingPlaceIds:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+              additionalProperties: true
+              required:
+              - tripPlanId
+              - geoId
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+  /api/geo/autocomplete/{query}:
+    get:
+      operationId: autocomplete
+      tags:
+      - geo
+      summary: Find destinations by name
+      parameters:
+      - name: query
+        in: path
+        schema:
+          type: string
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Geo'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/geo/autocompleteGeoAndUser/{query}:
+    get:
+      operationId: search
+      tags:
+      - geo
+      summary: Find destinations and users (site search)
+      parameters:
+      - name: query
+        in: path
+        schema:
+          type: string
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/geo/{geoId}/minimalGeo:
+    get:
+      operationId: getGeo
+      tags:
+      - geo
+      summary: A destination's basic record
+      parameters:
+      - name: geoId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    $ref: '#/components/schemas/Geo'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/geo/{geoId}/clientGeo:
+    get:
+      operationId: getGeoDetails
+      tags:
+      - geo
+      summary: A destination with client fields
+      parameters:
+      - name: geoId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/geo/{geoId}/explorePage:
+    get:
+      operationId: getExplorePage
+      tags:
+      - geo
+      summary: 'Explore page: nearby places, lists, categories'
+      parameters:
+      - name: geoId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/geo/{geoId}/tripPlannerPage:
+    get:
+      operationId: getTripPlannerPage
+      tags:
+      - geo
+      summary: Top places for planning a trip to a destination
+      parameters:
+      - name: geoId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  geo:
+                    $ref: '#/components/schemas/Geo'
+                  places:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PlaceMetadata'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/geo/itineraries/{geoId}:
+    get:
+      operationId: listItineraries
+      tags:
+      - geo
+      summary: Sample itineraries for a destination
+      parameters:
+      - name: geoId
+        in: path
+        schema:
+          type: integer
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/geo/countries:
+    get:
+      operationId: listCountries
+      tags:
+      - geo
+      summary: All countries
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        countryCode:
+                          anyOf:
+                          - type: string
+                          - type: 'null'
+                      additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/geo/geosWithGoodGuides:
+    get:
+      operationId: listWithGuides
+      tags:
+      - geo
+      summary: Destinations that have good guides
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/geo/findCountryForIP:
+    get:
+      operationId: findCountryForIp
+      tags:
+      - geo
+      summary: The country of your IP address
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: true
+                    - type: 'null'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/flights/allAirlines:
+    get:
+      operationId: listAirlines
+      tags:
+      - flights
+      summary: All airlines (IATA/ICAO codes)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Airline'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/flights/autocompleteAirportWithLocation/{query}:
+    get:
+      operationId: searchAirports
+      tags:
+      - flights
+      summary: Find airports by code, name or city
+      parameters:
+      - name: query
+        in: path
+        schema:
+          type: string
+        required: true
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Airport'
+                additionalProperties: true
+      security:
+      - cookie: []
+      - browser: []
+      - account: []
+      - {}
+  /api/chat/tripPlanAssistant/initialChatWithItems:
+    get:
+      operationId: getAssistantChat
+      tags:
+      - assistant
+      summary: The AI trip assistant's active chat for a trip
+      parameters:
+      - name: tripPlanId
+        in: query
+        schema:
+          type: integer
+        required: true
+        description: Numeric trip id (`id` in `trips list`)
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+  /api/payments/subscriptionsInfo:
+    get:
+      operationId: getSubscriptionInfo
+      tags:
+      - subscription
+      summary: Wanderlog Pro plans and your subscription
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    type: object
+                    additionalProperties: true
+                additionalProperties: true
+  /api/payments/discountInfo/v2:
+    get:
+      operationId: getDiscountInfo
+      tags:
+      - subscription
+      summary: Current Pro discount
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: true
+                    - type: 'null'
+                additionalProperties: true
+  /api/payments/latestSubscriptionPrice:
+    get:
+      operationId: getLatestSubscriptionPrice
+      tags:
+      - subscription
+      summary: Current Pro price
+      responses:
+        '200':
+          description: 'OK (also failures: check `success`)'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                  errTypes:
+                    type: array
+                    items:
+                      type: string
+                  data:
+                    anyOf:
+                    - type: object
+                      additionalProperties: true
+                    - type: 'null'
+                additionalProperties: true
+components:
+  schemas:
+    Failure:
+      type: object
+      properties:
+        success:
+          type: boolean
+        error:
+          type: string
+        messages:
+          type: array
+          items:
+            type: string
+        errTypes:
+          type: array
+          items:
+            type: string
+      additionalProperties: true
+      description: 'Every response is HTTP 200; `success: false` carries `errTypes` and `messages`.'
+    Ok:
+      type: object
+      properties:
+        success:
+          type: boolean
+      additionalProperties: true
+    UserSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+        profilePictureKey:
+          anyOf:
+          - type: string
+          - type: 'null'
+        visitGeosCount:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        countriesCount:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        showProfileProBadge:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+        isProUser:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+      additionalProperties: true
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+        profilePictureKey:
+          anyOf:
+          - type: string
+          - type: 'null'
+        isProUser:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+        activated:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+        utcOffset:
+          anyOf:
+          - type: number
+          - type: 'null'
+        role:
+          anyOf:
+          - type: string
+          - type: 'null'
+        createdAt:
+          anyOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: true
+      description: The signed-in account.
+    TripSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+        key:
+          type: string
+        keyType:
+          anyOf:
+          - type: string
+          - type: 'null'
+        journalKey:
+          anyOf:
+          - type: string
+          - type: 'null'
+        type:
+          anyOf:
+          - type: string
+          - type: 'null'
+        title:
+          anyOf:
+          - type: string
+          - type: 'null'
+        user:
+          anyOf:
+          - $ref: '#/components/schemas/UserSummary'
+          - type: 'null'
+        editedAt:
+          anyOf:
+          - type: string
+          - type: 'null'
+        createdAt:
+          anyOf:
+          - type: string
+          - type: 'null'
+        openedAt:
+          anyOf:
+          - type: string
+          - type: 'null'
+        startDate:
+          anyOf:
+          - type: string
+          - type: 'null'
+        endDate:
+          anyOf:
+          - type: string
+          - type: 'null'
+        placeCount:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        viewCount:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        likeCount:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        headerImageKey:
+          anyOf:
+          - type: string
+          - type: 'null'
+        collaborators:
+          anyOf:
+          - type: array
+            items:
+              type: object
+              additionalProperties: true
+          - type: 'null'
+        itemType:
+          anyOf:
+          - type: string
+          - type: 'null'
+        isDraft:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+      additionalProperties: true
+      description: One row of a trip list. `key` is the trip's edit key, used by every trip command.
+    TripPlan:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        key:
+          anyOf:
+          - type: string
+          - type: 'null'
+        editKey:
+          anyOf:
+          - type: string
+          - type: 'null'
+        viewKey:
+          anyOf:
+          - type: string
+          - type: 'null'
+        suggestKey:
+          anyOf:
+          - type: string
+          - type: 'null'
+        journalKey:
+          anyOf:
+          - type: string
+          - type: 'null'
+        type:
+          anyOf:
+          - type: string
+          - type: 'null'
+        privacy:
+          anyOf:
+          - type: string
+          - type: 'null'
+        title:
+          anyOf:
+          - type: string
+          - type: 'null'
+        authorBlurb:
+          anyOf:
+          - type: string
+          - type: 'null'
+        startDate:
+          anyOf:
+          - type: string
+          - type: 'null'
+        endDate:
+          anyOf:
+          - type: string
+          - type: 'null'
+        days:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        placeCount:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        schemaVersion:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        contributors:
+          anyOf:
+          - type: array
+            items:
+              type: object
+              additionalProperties: true
+          - type: 'null'
+        editors:
+          anyOf:
+          - type: array
+            items:
+              type: object
+              additionalProperties: true
+          - type: 'null'
+        itinerary:
+          anyOf:
+          - $ref: '#/components/schemas/Itinerary'
+          - type: 'null'
+      additionalProperties: true
+      description: The whole trip document (the ShareDB `TripPlans` document). Edit it with `trips apply-ops`
+        using json0 paths into this structure.
+    Itinerary:
+      type: object
+      properties:
+        options:
+          anyOf:
+          - type: object
+            additionalProperties: true
+          - type: 'null'
+        budget:
+          anyOf:
+          - type: object
+            additionalProperties: true
+          - type: 'null'
+        journal:
+          anyOf:
+          - type: object
+            additionalProperties: true
+          - type: 'null'
+        sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/Section'
+      additionalProperties: true
+    Section:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        mode:
+          anyOf:
+          - type: string
+          - type: 'null'
+        date:
+          anyOf:
+          - type: string
+          - type: 'null'
+        heading:
+          anyOf:
+          - type: string
+          - type: 'null'
+        text:
+          anyOf:
+          - type: object
+            additionalProperties: true
+          - type: 'null'
+        placeMarkerColor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        placeMarkerIcon:
+          anyOf:
+          - type: string
+          - type: 'null'
+        blocks:
+          anyOf:
+          - type: array
+            items:
+              type: object
+              additionalProperties: true
+          - type: 'null'
+      additionalProperties: true
+      description: '`type`: normal, textOnly, flights, rentalCars, lodging...; `mode`: placeList or dayPlan.
+        Blocks are places, checklists, notes, flights, rental cars.'
+    Geo:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        stateName:
+          anyOf:
+          - type: string
+          - type: 'null'
+        countryName:
+          anyOf:
+          - type: string
+          - type: 'null'
+        depth:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        latitude:
+          anyOf:
+          - type: number
+          - type: 'null'
+        longitude:
+          anyOf:
+          - type: number
+          - type: 'null'
+        parentId:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        popularity:
+          anyOf:
+          - type: number
+          - type: 'null'
+        subcategory:
+          anyOf:
+          - type: string
+          - type: 'null'
+        bounds:
+          anyOf:
+          - type: array
+            items:
+              type: number
+          - type: 'null'
+        imageKey:
+          anyOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: true
+      description: A destination (city, region, country).
+    PlaceDetails:
+      type: object
+      properties:
+        name:
+          type: string
+        place_id:
+          type: string
+        geometry:
+          anyOf:
+          - type: object
+            additionalProperties: true
+          - type: 'null'
+        formatted_address:
+          anyOf:
+          - type: string
+          - type: 'null'
+        rating:
+          anyOf:
+          - type: number
+          - type: 'null'
+        user_ratings_total:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        website:
+          anyOf:
+          - type: string
+          - type: 'null'
+        international_phone_number:
+          anyOf:
+          - type: string
+          - type: 'null'
+        opening_hours:
+          anyOf:
+          - type: object
+            additionalProperties: true
+          - type: 'null'
+        types:
+          anyOf:
+          - type: array
+            items:
+              type: string
+          - type: 'null'
+        url:
+          anyOf:
+          - type: string
+          - type: 'null'
+        photo_urls:
+          anyOf:
+          - type: array
+            items:
+              type: string
+          - type: 'null'
+      additionalProperties: true
+      description: Google Places details as Wanderlog stores them inside place blocks.
+    PlaceMetadata:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        placeId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+        generatedDescription:
+          anyOf:
+          - type: string
+          - type: 'null'
+        categories:
+          anyOf:
+          - type: array
+            items:
+              type: string
+          - type: 'null'
+        address:
+          anyOf:
+          - type: string
+          - type: 'null'
+        rating:
+          anyOf:
+          - type: number
+          - type: 'null'
+        numRatings:
+          anyOf:
+          - type: integer
+          - type: 'null'
+      additionalProperties: true
+      description: Wanderlog's own place record (descriptions, categories, ratings).
+    Airport:
+      type: object
+      properties:
+        name:
+          type: string
+        iata:
+          anyOf:
+          - type: string
+          - type: 'null'
+        cityName:
+          anyOf:
+          - type: string
+          - type: 'null'
+        googlePlace:
+          anyOf:
+          - type: object
+            additionalProperties: true
+          - type: 'null'
+      additionalProperties: true
+    Airline:
+      type: object
+      properties:
+        iata:
+          anyOf:
+          - type: string
+          - type: 'null'
+        icao:
+          anyOf:
+          - type: string
+          - type: 'null'
+        name:
+          type: string
+        localizedName:
+          anyOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: true
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+        read:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+        createdAt:
+          anyOf:
+          - type: string
+          - type: 'null'
+        type:
+          type: string
+        data:
+          anyOf:
+          - type: object
+            additionalProperties: true
+          - type: 'null'
+      additionalProperties: true
+    Json0Op:
+      type: object
+      properties:
+        p:
+          type: array
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+        li: {}
+        ld: {}
+        lm:
+          type: integer
+        oi: {}
+        od: {}
+        na:
+          type: number
+        t:
+          type: string
+        o: {}
+      additionalProperties: true
+      required:
+      - p
+      description: One json0 operation component. `p` is the path into the trip document (e.g. ["itinerary","sections",1,"blocks",0]);
+        `li`/`ld` insert/delete a list item, `lm` moves it, `oi`/`od` insert/delete an object key, `t`
+        + `o` apply a subtype (`text0` for the title, `rich-text` Quill deltas for notes).
+  securitySchemes:
+    cookie:
+      type: apiKey
+      in: cookie
+      name: connect.sid
+      description: The `connect.sid` session cookie from a signed-in browser.
+    browser:
+      type: http
+      scheme: x-browser-session
+      description: Signs in through a browser window and sends its session cookie.
+    account:
+      type: http
+      scheme: x-wanderlog-login
+      description: Email and password, or a login token, exchanged for a session.

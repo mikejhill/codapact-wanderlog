@@ -1,0 +1,1887 @@
+{
+  "dry_runs": [
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "account get-current-user",
+      "path": "/api/user$",
+      "run": [
+        "account",
+        "get-current-user"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "account create-login-token",
+      "path": "/api/user/loginToken$",
+      "run": [
+        "account",
+        "create-login-token"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "account list-linked-emails",
+      "path": "/api/user/emails$",
+      "run": [
+        "account",
+        "list-linked-emails"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "account get-notification-settings",
+      "path": "/api/user/notification/settings$",
+      "run": [
+        "account",
+        "get-notification-settings"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "account update-notification-settings",
+      "path": "/api/user/notification/settings$",
+      "run": [
+        "account",
+        "update-notification-settings",
+        "--notification-settings",
+        "{}"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "account is-username-taken",
+      "path": "/api/user/isUsernameTaken/[^/]+$",
+      "run": [
+        "account",
+        "is-username-taken",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "account get-session-preferences",
+      "path": "/api/sessionStore$",
+      "run": [
+        "account",
+        "get-session-preferences"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "account get-global-config",
+      "path": "/api/config/globalConfig$",
+      "run": [
+        "account",
+        "get-global-config"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "assistant get-chat",
+      "path": "/api/chat/tripPlanAssistant/initialChatWithItems$",
+      "run": [
+        "assistant",
+        "get-chat",
+        "--trip-plan-id",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "comments list",
+      "path": "/api/tripPlans/[^/]+/comments$",
+      "run": [
+        "comments",
+        "list",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "comments add",
+      "path": "/api/tripPlans/[^/]+/comments$",
+      "run": [
+        "comments",
+        "add",
+        "sample",
+        "--text",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "comments edit",
+      "path": "/api/comments/[^/]+$",
+      "run": [
+        "comments",
+        "edit",
+        "1",
+        "--text",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "DELETE",
+      "name": "comments delete",
+      "path": "/api/comments/[^/]+$",
+      "run": [
+        "comments",
+        "delete",
+        "1",
+        "--yes"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "comments list-voters",
+      "path": "/api/comments/[^/]+/voters$",
+      "run": [
+        "comments",
+        "list-voters",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "edit apply-ops",
+      "path": "/api/tripPlans/[^/]+/applyOps$",
+      "run": [
+        "edit",
+        "apply-ops",
+        "sample",
+        "--ops",
+        "[{\"p\": [\"sample\"]}]"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "edit add-places",
+      "path": "/api/tripPlans/[^/]+/sections/[^/]+/places$",
+      "run": [
+        "edit",
+        "add-places",
+        "sample",
+        "1",
+        "--places",
+        "[{\"place\": {}}]"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "DELETE",
+      "name": "edit remove-places",
+      "path": "/api/tripPlans/[^/]+/sections/[^/]+/places$",
+      "run": [
+        "edit",
+        "remove-places",
+        "sample",
+        "1",
+        "--place-ids",
+        "sample",
+        "--yes"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "edit add-checklist-section",
+      "path": "/api/tripPlans/checklistSection$",
+      "run": [
+        "edit",
+        "add-checklist-section",
+        "--trip-plan-id",
+        "1",
+        "--items",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "edit autofill-day",
+      "path": "/api/tripPlans/autofillDay$",
+      "run": [
+        "edit",
+        "autofill-day",
+        "--trip-plan-id",
+        "1",
+        "--section-date",
+        "sample",
+        "--geo-id",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "flights list-airlines",
+      "path": "/api/flights/allAirlines$",
+      "run": [
+        "flights",
+        "list-airlines"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "flights search-airports",
+      "path": "/api/flights/autocompleteAirportWithLocation/[^/]+$",
+      "run": [
+        "flights",
+        "search-airports",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "geo autocomplete",
+      "path": "/api/geo/autocomplete/[^/]+$",
+      "run": [
+        "geo",
+        "autocomplete",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "geo search",
+      "path": "/api/geo/autocompleteGeoAndUser/[^/]+$",
+      "run": [
+        "geo",
+        "search",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "geo get",
+      "path": "/api/geo/[^/]+/minimalGeo$",
+      "run": [
+        "geo",
+        "get",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "geo get-details",
+      "path": "/api/geo/[^/]+/clientGeo$",
+      "run": [
+        "geo",
+        "get-details",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "geo get-explore-page",
+      "path": "/api/geo/[^/]+/explorePage$",
+      "run": [
+        "geo",
+        "get-explore-page",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "geo get-trip-planner-page",
+      "path": "/api/geo/[^/]+/tripPlannerPage$",
+      "run": [
+        "geo",
+        "get-trip-planner-page",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "geo list-itineraries",
+      "path": "/api/geo/itineraries/[^/]+$",
+      "run": [
+        "geo",
+        "list-itineraries",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "geo list-countries",
+      "path": "/api/geo/countries$",
+      "run": [
+        "geo",
+        "list-countries"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "geo list-with-guides",
+      "path": "/api/geo/geosWithGoodGuides$",
+      "run": [
+        "geo",
+        "list-with-guides"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "geo find-country-for-ip",
+      "path": "/api/geo/findCountryForIP$",
+      "run": [
+        "geo",
+        "find-country-for-ip"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "guides browse",
+      "path": "/api/tripPlans/browse/guides$",
+      "run": [
+        "guides",
+        "browse"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "guides list-for-destination",
+      "path": "/api/tripPlans/browse/guides/[^/]+$",
+      "run": [
+        "guides",
+        "list-for-destination",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "guides featured",
+      "path": "/api/tripPlans/landingPage/guides$",
+      "run": [
+        "guides",
+        "featured"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "notifications list",
+      "path": "/api/user/notifications$",
+      "run": [
+        "notifications",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "notifications mark-read",
+      "path": "/api/user/notifications/markRead$",
+      "run": [
+        "notifications",
+        "mark-read",
+        "--notification-ids",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "places autocomplete",
+      "path": "/api/placesAPI/autocomplete/v2$",
+      "run": [
+        "places",
+        "autocomplete",
+        "--request",
+        "{}"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "places get-details",
+      "path": "/api/placesAPI/getPlaceDetails/v2$",
+      "run": [
+        "places",
+        "get-details",
+        "--place-id",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "places get-card",
+      "path": "/api/placesAPI/getPlaceDetailsAndCardData$",
+      "run": [
+        "places",
+        "get-card",
+        "--place-id",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "places get-metadata",
+      "path": "/api/places/metadata$",
+      "run": [
+        "places",
+        "get-metadata",
+        "--place-ids",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "places get",
+      "path": "/api/places/[^/]+$",
+      "run": [
+        "places",
+        "get",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "places get-snippets",
+      "path": "/api/places/snippets/[^/]+$",
+      "run": [
+        "places",
+        "get-snippets",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "places get-photos",
+      "path": "/api/placePhotos/[^/]+$",
+      "run": [
+        "places",
+        "get-photos",
+        "sample",
+        "--place",
+        "{}"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "places recommend",
+      "path": "/api/recommendations/v2$",
+      "run": [
+        "places",
+        "recommend",
+        "--trip-plan-id",
+        "1",
+        "--geo-id",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "profiles get-my",
+      "path": "/api/tripPlans/myProfile/$",
+      "run": [
+        "profiles",
+        "get-my"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "profiles get",
+      "path": "/api/tripPlans/profile/byUsername/[^/]+$",
+      "run": [
+        "profiles",
+        "get",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "sharing list-invites",
+      "path": "/api/tripPlans/[^/]+/invites$",
+      "run": [
+        "sharing",
+        "list-invites",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "sharing invite",
+      "path": "/api/tripPlans/[^/]+/invite$",
+      "run": [
+        "sharing",
+        "invite",
+        "sample",
+        "--invitees",
+        "[{}]"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "sharing add-collaborator",
+      "path": "/api/tripPlans/[^/]+/collaborator$",
+      "run": [
+        "sharing",
+        "add-collaborator",
+        "sample",
+        "--user-id",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "DELETE",
+      "name": "sharing remove-collaborator",
+      "path": "/api/tripPlans/[^/]+/collaborator$",
+      "run": [
+        "sharing",
+        "remove-collaborator",
+        "sample",
+        "--user-id",
+        "1",
+        "--yes"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "sharing create-share-key",
+      "path": "/api/tripPlans/[^/]+/shareKey$",
+      "run": [
+        "sharing",
+        "create-share-key",
+        "sample",
+        "--permissions",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "subscription get-info",
+      "path": "/api/payments/subscriptionsInfo$",
+      "run": [
+        "subscription",
+        "get-info"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "subscription get-discount-info",
+      "path": "/api/payments/discountInfo/v2$",
+      "run": [
+        "subscription",
+        "get-discount-info"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "subscription get-latest-price",
+      "path": "/api/payments/latestSubscriptionPrice$",
+      "run": [
+        "subscription",
+        "get-latest-price"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "trash restore",
+      "path": "/api/tripPlans/restore$",
+      "run": [
+        "trash",
+        "restore",
+        "--keys",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "trash purge",
+      "path": "/api/tripPlans/deleteFromTrash$",
+      "run": [
+        "trash",
+        "purge",
+        "--keys",
+        "sample",
+        "--yes"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips list",
+      "path": "/api/tripPlans$",
+      "run": [
+        "trips",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "trips create",
+      "path": "/api/tripPlans$",
+      "run": [
+        "trips",
+        "create",
+        "--geo-ids",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips get-home",
+      "path": "/api/tripPlans/home$",
+      "run": [
+        "trips",
+        "get-home"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips list-recently-viewed",
+      "path": "/api/tripPlans/history$",
+      "run": [
+        "trips",
+        "list-recently-viewed"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips get-feed",
+      "path": "/api/tripPlans/feed/v2$",
+      "run": [
+        "trips",
+        "get-feed"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips get-most-recently-edited",
+      "path": "/api/tripPlans/feed/mostRecentlyEdited$",
+      "run": [
+        "trips",
+        "get-most-recently-edited"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips list-friends",
+      "path": "/api/tripPlans/friendsPlans$",
+      "run": [
+        "trips",
+        "list-friends"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips get",
+      "path": "/api/tripPlans/[^/]+$",
+      "run": [
+        "trips",
+        "get",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "DELETE",
+      "name": "trips delete",
+      "path": "/api/tripPlans/[^/]+$",
+      "run": [
+        "trips",
+        "delete",
+        "sample",
+        "--yes"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips list-places",
+      "path": "/api/tripPlans/[^/]+/places$",
+      "run": [
+        "trips",
+        "list-places",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips list-sections",
+      "path": "/api/tripPlans/[^/]+/sections$",
+      "run": [
+        "trips",
+        "list-sections",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips list-images",
+      "path": "/api/tripPlans/[^/]+/images$",
+      "run": [
+        "trips",
+        "list-images",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips list-forwarded-emails",
+      "path": "/api/tripPlans/[^/]+/forwardedEmails$",
+      "run": [
+        "trips",
+        "list-forwarded-emails",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips export-expenses",
+      "path": "/api/tripPlans/[^/]+/expensesAsCSV$",
+      "run": [
+        "trips",
+        "export-expenses",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips is-update-required",
+      "path": "/api/tripPlans/[^/]+/updateRequired$",
+      "run": [
+        "trips",
+        "is-update-required",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips get-distinction",
+      "path": "/api/tripPlans/[^/]+/distinction$",
+      "run": [
+        "trips",
+        "get-distinction",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "trips update-view-settings",
+      "path": "/api/tripPlans/[^/]+/settings$",
+      "run": [
+        "trips",
+        "update-view-settings",
+        "sample",
+        "--web-collapsed-sections",
+        "{}"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "trips register-view",
+      "path": "/api/tripPlans/[^/]+/registerView$",
+      "run": [
+        "trips",
+        "register-view",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "trips like",
+      "path": "/api/tripPlans/[^/]+/like$",
+      "run": [
+        "trips",
+        "like",
+        "sample",
+        "--liked"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "trips get-likes",
+      "path": "/api/tripPlans/likes$",
+      "run": [
+        "trips",
+        "get-likes",
+        "--keys",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "trips create-guide-from",
+      "path": "/api/tripPlans/[^/]+/createGuideFromTripPlan$",
+      "run": [
+        "trips",
+        "create-guide-from",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "trips set-destination",
+      "path": "/api/tripPlans/[^/]+/updateTripPlanGeo/[^/]+$",
+      "run": [
+        "trips",
+        "set-destination",
+        "sample",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "trips get-journal",
+      "path": "/api/tripPlans/viewOnlyJournal/[^/]+$",
+      "run": [
+        "trips",
+        "get-journal",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "users search",
+      "path": "/api/user/autocomplete/[^/]+$",
+      "run": [
+        "users",
+        "search",
+        "sample"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "users get-leaderboard",
+      "path": "/api/user/leaderboard$",
+      "run": [
+        "users",
+        "get-leaderboard"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "users list-follows",
+      "path": "/api/user/[^/]+/follows$",
+      "run": [
+        "users",
+        "list-follows",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "users get-following-state",
+      "path": "/api/user/following/list$",
+      "run": [
+        "users",
+        "get-following-state",
+        "--user-ids",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "GET",
+      "name": "users list-followed-who-visited",
+      "path": "/api/user/following/visitedGeo/[^/]+$",
+      "run": [
+        "users",
+        "list-followed-who-visited",
+        "1"
+      ]
+    },
+    {
+      "auth": [
+        "cookie"
+      ],
+      "method": "POST",
+      "name": "users set-following",
+      "path": "/api/user/followingMultiple$",
+      "run": [
+        "users",
+        "set-following",
+        "--user-ids-to-follow",
+        "1",
+        "--following"
+      ]
+    }
+  ],
+  "help": [
+    [
+      "account",
+      "get-current-user"
+    ],
+    [
+      "account",
+      "create-login-token"
+    ],
+    [
+      "account",
+      "list-linked-emails"
+    ],
+    [
+      "account",
+      "get-notification-settings"
+    ],
+    [
+      "account",
+      "update-notification-settings"
+    ],
+    [
+      "account",
+      "is-username-taken"
+    ],
+    [
+      "account",
+      "get-session-preferences"
+    ],
+    [
+      "account",
+      "get-global-config"
+    ],
+    [
+      "assistant",
+      "get-chat"
+    ],
+    [
+      "comments",
+      "list"
+    ],
+    [
+      "comments",
+      "add"
+    ],
+    [
+      "comments",
+      "edit"
+    ],
+    [
+      "comments",
+      "delete"
+    ],
+    [
+      "comments",
+      "list-voters"
+    ],
+    [
+      "edit",
+      "apply-ops"
+    ],
+    [
+      "edit",
+      "add-places"
+    ],
+    [
+      "edit",
+      "remove-places"
+    ],
+    [
+      "edit",
+      "add-checklist-section"
+    ],
+    [
+      "edit",
+      "autofill-day"
+    ],
+    [
+      "flights",
+      "list-airlines"
+    ],
+    [
+      "flights",
+      "search-airports"
+    ],
+    [
+      "geo",
+      "autocomplete"
+    ],
+    [
+      "geo",
+      "search"
+    ],
+    [
+      "geo",
+      "get"
+    ],
+    [
+      "geo",
+      "get-details"
+    ],
+    [
+      "geo",
+      "get-explore-page"
+    ],
+    [
+      "geo",
+      "get-trip-planner-page"
+    ],
+    [
+      "geo",
+      "list-itineraries"
+    ],
+    [
+      "geo",
+      "list-countries"
+    ],
+    [
+      "geo",
+      "list-with-guides"
+    ],
+    [
+      "geo",
+      "find-country-for-ip"
+    ],
+    [
+      "guides",
+      "browse"
+    ],
+    [
+      "guides",
+      "list-for-destination"
+    ],
+    [
+      "guides",
+      "featured"
+    ],
+    [
+      "notifications",
+      "list"
+    ],
+    [
+      "notifications",
+      "mark-read"
+    ],
+    [
+      "places",
+      "autocomplete"
+    ],
+    [
+      "places",
+      "get-details"
+    ],
+    [
+      "places",
+      "get-card"
+    ],
+    [
+      "places",
+      "get-metadata"
+    ],
+    [
+      "places",
+      "get"
+    ],
+    [
+      "places",
+      "get-snippets"
+    ],
+    [
+      "places",
+      "get-photos"
+    ],
+    [
+      "places",
+      "recommend"
+    ],
+    [
+      "profiles",
+      "get-my"
+    ],
+    [
+      "profiles",
+      "get"
+    ],
+    [
+      "sharing",
+      "list-invites"
+    ],
+    [
+      "sharing",
+      "invite"
+    ],
+    [
+      "sharing",
+      "add-collaborator"
+    ],
+    [
+      "sharing",
+      "remove-collaborator"
+    ],
+    [
+      "sharing",
+      "create-share-key"
+    ],
+    [
+      "subscription",
+      "get-info"
+    ],
+    [
+      "subscription",
+      "get-discount-info"
+    ],
+    [
+      "subscription",
+      "get-latest-price"
+    ],
+    [
+      "trash",
+      "restore"
+    ],
+    [
+      "trash",
+      "purge"
+    ],
+    [
+      "trips",
+      "list"
+    ],
+    [
+      "trips",
+      "create"
+    ],
+    [
+      "trips",
+      "get-home"
+    ],
+    [
+      "trips",
+      "list-recently-viewed"
+    ],
+    [
+      "trips",
+      "get-feed"
+    ],
+    [
+      "trips",
+      "get-most-recently-edited"
+    ],
+    [
+      "trips",
+      "list-friends"
+    ],
+    [
+      "trips",
+      "get"
+    ],
+    [
+      "trips",
+      "delete"
+    ],
+    [
+      "trips",
+      "list-places"
+    ],
+    [
+      "trips",
+      "list-sections"
+    ],
+    [
+      "trips",
+      "list-images"
+    ],
+    [
+      "trips",
+      "list-forwarded-emails"
+    ],
+    [
+      "trips",
+      "export-expenses"
+    ],
+    [
+      "trips",
+      "is-update-required"
+    ],
+    [
+      "trips",
+      "get-distinction"
+    ],
+    [
+      "trips",
+      "update-view-settings"
+    ],
+    [
+      "trips",
+      "register-view"
+    ],
+    [
+      "trips",
+      "like"
+    ],
+    [
+      "trips",
+      "get-likes"
+    ],
+    [
+      "trips",
+      "create-guide-from"
+    ],
+    [
+      "trips",
+      "set-destination"
+    ],
+    [
+      "trips",
+      "get-journal"
+    ],
+    [
+      "users",
+      "search"
+    ],
+    [
+      "users",
+      "get-leaderboard"
+    ],
+    [
+      "users",
+      "list-follows"
+    ],
+    [
+      "users",
+      "get-following-state"
+    ],
+    [
+      "users",
+      "list-followed-who-visited"
+    ],
+    [
+      "users",
+      "set-following"
+    ]
+  ],
+  "package": "codapact_wanderlog",
+  "prefix": "WANDERLOG",
+  "program": "codapact-wanderlog",
+  "response_validation": "strict",
+  "scenarios": [
+    {
+      "auth": "none",
+      "expect": {
+        "not_empty": [
+          "data[0].id"
+        ]
+      },
+      "name": "destinations without signing in",
+      "run": [
+        "geo",
+        "autocomplete",
+        "Lisbon"
+      ]
+    },
+    {
+      "auth": "required",
+      "expect": {
+        "not_empty": [
+          "user.id"
+        ]
+      },
+      "name": "signed-in account",
+      "run": [
+        "account",
+        "get-current-user"
+      ]
+    },
+    {
+      "auth": "required",
+      "expect": {
+        "contains": {
+          "success": true
+        }
+      },
+      "name": "own trips",
+      "run": [
+        "trips",
+        "list"
+      ]
+    },
+    {
+      "auth": "none",
+      "expect": {
+        "exit": 3
+      },
+      "name": "anonymous trips list is an auth error",
+      "run": [
+        "trips",
+        "list"
+      ]
+    }
+  ],
+  "schemes": [
+    {
+      "kind": "api_key",
+      "location": "cookie",
+      "name": "cookie",
+      "wire": "connect.sid"
+    },
+    {
+      "kind": "custom",
+      "location": null,
+      "name": "browser",
+      "wire": null
+    },
+    {
+      "kind": "custom",
+      "location": null,
+      "name": "account",
+      "wire": null
+    }
+  ],
+  "smoke": [
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "account get-current-user",
+      "run": [
+        "account",
+        "get-current-user"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "account list-linked-emails",
+      "run": [
+        "account",
+        "list-linked-emails"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "account get-notification-settings",
+      "run": [
+        "account",
+        "get-notification-settings"
+      ]
+    },
+    {
+      "auth": [],
+      "name": "account get-session-preferences",
+      "run": [
+        "account",
+        "get-session-preferences"
+      ]
+    },
+    {
+      "auth": [],
+      "name": "account get-global-config",
+      "run": [
+        "account",
+        "get-global-config"
+      ]
+    },
+    {
+      "auth": [],
+      "name": "flights list-airlines",
+      "run": [
+        "flights",
+        "list-airlines"
+      ]
+    },
+    {
+      "auth": [],
+      "name": "geo list-countries",
+      "run": [
+        "geo",
+        "list-countries"
+      ]
+    },
+    {
+      "auth": [],
+      "name": "geo list-with-guides",
+      "run": [
+        "geo",
+        "list-with-guides"
+      ]
+    },
+    {
+      "auth": [],
+      "name": "geo find-country-for-ip",
+      "run": [
+        "geo",
+        "find-country-for-ip"
+      ]
+    },
+    {
+      "auth": [],
+      "name": "guides browse",
+      "run": [
+        "guides",
+        "browse"
+      ]
+    },
+    {
+      "auth": [],
+      "name": "guides featured",
+      "run": [
+        "guides",
+        "featured"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "notifications list",
+      "run": [
+        "notifications",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "profiles get-my",
+      "run": [
+        "profiles",
+        "get-my"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "subscription get-info",
+      "run": [
+        "subscription",
+        "get-info"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "subscription get-discount-info",
+      "run": [
+        "subscription",
+        "get-discount-info"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "subscription get-latest-price",
+      "run": [
+        "subscription",
+        "get-latest-price"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "trips list",
+      "run": [
+        "trips",
+        "list"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "trips get-home",
+      "run": [
+        "trips",
+        "get-home"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "trips list-recently-viewed",
+      "run": [
+        "trips",
+        "list-recently-viewed"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "trips get-feed",
+      "run": [
+        "trips",
+        "get-feed"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "trips get-most-recently-edited",
+      "run": [
+        "trips",
+        "get-most-recently-edited"
+      ]
+    },
+    {
+      "auth": [
+        [
+          "cookie"
+        ],
+        [
+          "browser"
+        ],
+        [
+          "account"
+        ]
+      ],
+      "name": "trips list-friends",
+      "run": [
+        "trips",
+        "list-friends"
+      ]
+    },
+    {
+      "auth": [],
+      "name": "users get-leaderboard",
+      "run": [
+        "users",
+        "get-leaderboard"
+      ]
+    }
+  ],
+  "suite_version": 2
+}

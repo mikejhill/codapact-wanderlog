@@ -1,0 +1,92 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Exact revision to validate for a release
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  generated:
+    name: Generated code matches the contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Regenerate with the pinned Codapact
+        run: uv run codapact generate
+      - name: Fail on drift
+        run: |
+          git add -N .
+          git diff --exit-code --stat || { echo '::error::gen/ is stale. Run: uv run codapact generate'; exit 1; }
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.13', '3.14']
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run pytest -q
+
+  package:
+    name: Build and install the distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - run: uv build
+      - run: uvx --from twine==6.2.0 twine check --strict dist/*.whl dist/*.tar.gz
+      - name: Installed wheel runs
+        run: |
+          uv venv /tmp/wheel
+          # Locked runtime dependencies, so a stale index mirror can't change what is tested.
+          uv export --locked --no-dev --no-emit-project --no-hashes -o /tmp/runtime.txt
+          VIRTUAL_ENV=/tmp/wheel uv pip install -r /tmp/runtime.txt dist/*.whl
+          W=/tmp/wheel/bin/codapact-wanderlog
+          $W --version
+          # No credentials in CI; some commands run without them, so doctor still passes offline.
+          $W doctor --offline >/dev/null
+          $W trips list --dry-run
+          $W trips get ABCDEFGHIJKLMNOP --dry-run
+          $W edit apply-ops ABCDEFGHIJKLMNOP --ops '[{"p":["title"],"t":"text0","o":[{"p":0,"i":"X"}]}]' --dry-run
+          $W geo autocomplete Lisbon --dry-run
+          $W skill show >/dev/null
+  passed:
+    # The one check the branch ruleset requires; it stands for every job above.
+    name: CI passed
+    if: always()
+    needs: [generated, test, package]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for r in $RESULTS; do [ "$r" = success ] || { echo "::error::a job ended $r"; exit 1; }; done

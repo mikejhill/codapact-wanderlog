@@ -1,0 +1,119 @@
+version: 1
+source:
+  type: openapi
+  path: contracts/wanderlog.yaml   # hand-maintained: Wanderlog publishes no contract
+shape:
+  - group: {by: tag}
+surface:
+  conventional_names: false   # keeps get-details, get-notification-settings (not list-...)
+cli:
+  env_prefix: WANDERLOG
+  extensions: ["codapact_wanderlog._envelope:extension"]
+  auth_plugin: codapact_wanderlog._account:provider
+  skill: {path: skills/codapact-wanderlog}
+  auth:
+    account:
+      check: get_current_user
+      docs: >-
+        Email and password for accounts that have one. Accounts that sign in with Google,
+        Apple or Facebook use a login token instead: on wanderlog.com, signed in, run
+        fetch('/api/user/loginToken',{method:'POST'}).then(r=>r.json()).then(j=>j.data)
+        in the browser console and paste the result as login_token.
+      fields:
+        email: {optional: true, help: "account email (leave empty when using a login token)"}
+        password: {secret: true, optional: true, help: "account password"}
+        login_token: {secret: true, optional: true, help: "one-time login token instead of email and password"}
+    browser:
+      check: get_current_user
+      docs: >-
+        Signs in through a browser window (any sign-in method) and saves the session cookie,
+        which Wanderlog keeps valid for about a year.
+      browser:
+        login_url: "{base_url}/login"
+        cookies: [connect.sid]
+        signin_hosts: ["accounts.google.com", "appleid.apple.com", "www.facebook.com"]
+        password_entry: person
+    cookie:
+      check: get_current_user
+      docs: >-
+        The value of the connect.sid cookie from a signed-in browser (DevTools > Application >
+        Cookies > wanderlog.com). Set WANDERLOG_COOKIE or pipe it to auth login --with-token.
+readme:
+  name: Wanderlog
+  docs: https://wanderlog.com/
+  repository: mikejhill/codapact-wanderlog
+  examples:
+    - "trips list -o table"
+    - "trips get KEY --query tripPlan.itinerary.sections[].heading"
+    - "geo autocomplete Lisbon --query 'data[0].id'"
+    - "trips create --geo-ids GEO_ID --title 'Lisbon long weekend' --start-date 2027-05-01 --end-date 2027-05-04"
+    - "edit apply-ops KEY --ops '[{\"p\":[\"title\"],\"t\":\"text0\",\"o\":[{\"p\":0,\"i\":\"Spring: \"}]}]'"
+  sections:
+    - title: About this API
+      body: |
+        Wanderlog does not publish an API. This coda drives the same JSON API as the
+        wanderlog.com web app, mapped from the web client (version 2.193). It can break
+        when Wanderlog changes its app. Use it for your own account and trips.
+
+        Every response is HTTP 200: failures come back as `success: false` with `errTypes`.
+        The CLI turns those into errors (exit 3 for `notLoggedIn`, exit 1 otherwise).
+    - title: Sign-in
+      body: |
+        Three ways, all ending in Wanderlog's `connect.sid` session cookie:
+
+        | Scheme | How | Works for |
+        | --- | --- | --- |
+        | `account` | `auth login --scheme account`: email and password, or a login token | Password accounts; any account with a token |
+        | `browser` | `auth login --scheme browser`: a browser window opens, you sign in | Any account (Google may refuse automated browsers) |
+        | `cookie` | `WANDERLOG_COOKIE=<connect.sid value>` or `auth login --scheme cookie --with-token` | Any account |
+
+        A login token signs in any account, including Google, Apple and Facebook ones.
+        Signed in on wanderlog.com, run this in the browser console (F12) and paste the
+        result when `auth login --scheme account` asks for `login_token`:
+
+        ```js
+        fetch('/api/user/loginToken',{method:'POST'}).then(r=>r.json()).then(j=>j.data)
+        ```
+
+        `codapact-wanderlog doctor` confirms the session works.
+    - title: Trip keys
+      body: |
+        Trip commands take the trip's `key` (16 characters; `trips list` shows it, and it is
+        the id in the trip's URL). A key grants access to the trip on its own, without a
+        sign-in, so treat keys like passwords.
+    - title: Editing trips
+      body: |
+        A trip is one JSON document (`trips get KEY` returns it under `tripPlan`). Wanderlog
+        edits it with [json0](https://github.com/ottypes/json0) operations, and so does
+        `edit apply-ops`: the server applies them to the latest version and open browser
+        tabs update live.
+
+        | Change | Operation |
+        | --- | --- |
+        | Prefix the title | `{"p":["title"],"t":"text0","o":[{"p":0,"i":"Spring: "}]}` |
+        | Move a block | `{"p":["itinerary","sections",S,"blocks",FROM],"lm":TO}` |
+        | Delete a block | `{"p":["itinerary","sections",S,"blocks",I],"ld":<the block>}` |
+        | Add a checklist item | `{"p":[...,"items",N],"li":{"id":<random int>,"checked":false,"text":{"ops":[{"insert":"Passport\n"}]}}}` |
+        | Set a section note | `{"p":["itinerary","sections",S,"text"],"t":"rich-text","o":[{"insert":"Book ahead\n"}]}` |
+
+        Paths use list positions, so read the trip right before writing. New block, section,
+        expense and item ids are random integers you choose. For places, `edit add-places`
+        and `edit remove-places` are simpler: get the place with `places get-details`.
+e2e:
+  # Live tier (WANDERLOG_E2E_LIVE=1): read-only, safe on any account.
+  scenarios:
+    - {name: destinations without signing in, run: [geo, autocomplete, Lisbon], auth: none, expect: {not_empty: ["data[0].id"]}}
+    - {name: signed-in account, run: [account, get-current-user], auth: required, expect: {not_empty: [user.id]}}
+    - {name: own trips, run: [trips, list], auth: required, expect: {contains: {success: true}}}
+    - {name: anonymous trips list is an auth error, run: [trips, list], auth: none, expect: {exit: 3}}
+targets:
+  - name: python
+    output: gen/python
+    options:
+      package: codapact_wanderlog
+      distribution: codapact-wanderlog
+      include:
+        _envelope.py: handlers/envelope.py
+        _account.py: handlers/account.py
+  - {name: python-cli, output: gen/python}
+  - {name: python-readme, output: .}

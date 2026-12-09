@@ -1,0 +1,18 @@
+[project]
+name = "codapact-wanderlog"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["codapact[keyring]>=0.22.0,<0.23"]
+
+[project.scripts]
+codapact-wanderlog = "codapact_wanderlog.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["uv_build>=0.11.1,<0.14"]
+build-backend = "uv_build"
