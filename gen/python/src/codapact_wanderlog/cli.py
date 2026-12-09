@@ -507,7 +507,7 @@ def build_parser() -> argparse.ArgumentParser:
     RUNTIME.add_global_options(common_query, hidden=True, shadow=('query',))
     parser = RUNTIME.parser(
         description="The JSON API behind wanderlog.com's web app (client 2.193, trip schema 2).\nWanderlog does not publish or support this API; it was mapped from the web\nclient and may change without notice. Every response is HTTP 200 with\n`success`; failures carry `errTypes` and `messages`.",
-        epilog="credentials:\n  cookie: set WANDERLOG_COOKIE, WANDERLOG_COOKIE_COMMAND, or run 'codapact-wanderlog auth login'\n  browser: custom; set WANDERLOG_AUTH_PLUGIN=package.module:factory\n  account: set WANDERLOG_ACCOUNT_EMAIL, WANDERLOG_ACCOUNT_PASSWORD, WANDERLOG_ACCOUNT_LOGIN_TOKEN, or run 'codapact-wanderlog auth login' (used by WANDERLOG_AUTH_PLUGIN)",
+        epilog="credentials:\n  cookie: set WANDERLOG_COOKIE, WANDERLOG_COOKIE_COMMAND, or run 'codapact-wanderlog auth login'\n  browser: run 'codapact-wanderlog auth login --scheme browser'\n  account: set WANDERLOG_ACCOUNT_EMAIL, WANDERLOG_ACCOUNT_PASSWORD, WANDERLOG_ACCOUNT_LOGIN_TOKEN, or run 'codapact-wanderlog auth login' (for the built-in auth plugin, if it supports it)",
         examples=['codapact-wanderlog account is-username-taken USERNAME'],
     )
     commands = parser.add_subparsers(dest="command", metavar="COMMAND", required=True)

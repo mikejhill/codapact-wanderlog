@@ -9,7 +9,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Mike Hill" }]
 requires-python = ">=3.13"
-dependencies = ["codapact[keyring,browser]>=0.22.0,<0.23"]
+dependencies = ["codapact[keyring,browser]>=0.22.1,<0.23"]
 keywords = ["wanderlog", "travel", "trip-planner", "itinerary", "cli", "api-client", "codapact"]
 classifiers = [
     "Environment :: Console",
@@ -30,7 +30,7 @@ Issues = "https://github.com/mikejhill/codapact-wanderlog/issues"
 Generator = "https://github.com/mikejhill/codapact"
 
 [dependency-groups]
-dev = ["codapact[keyring,browser]==0.22.0", "pytest>=8"]
+dev = ["codapact[keyring,browser]==0.22.1", "pytest>=8"]
 
 [tool.uv.build-backend]
 module-name = "codapact_wanderlog"
