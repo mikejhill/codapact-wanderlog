@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/mikejhill/codapact-wanderlog/compare/v0.1.2...v0.1.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **release:** check out the tag run's own commit ([#9](https://github.com/mikejhill/codapact-wanderlog/issues/9)) ([0429a19](https://github.com/mikejhill/codapact-wanderlog/commit/0429a19846877884a139b7fc5d0840a03cb58f04))
+
 ## [0.1.2](https://github.com/mikejhill/codapact-wanderlog/compare/v0.1.1...v0.1.2) (2026-12-09)
 
 
