@@ -17,5 +17,6 @@
         }
       ]
     }
-  }
+  },
+  "always-update": true
 }
