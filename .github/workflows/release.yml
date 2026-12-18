@@ -229,7 +229,11 @@ jobs:
           pre=false; [[ "$TAG" == *-* ]] && pre=true
           draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)
           case "$draft" in
-            true) gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease="$pre" --draft=false ;;
+            true)
+              # make_latest=legacy: a late recovery of an older tag does not become Latest.
+              id=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId --jq .databaseId)
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" \
+                -F draft=false -F prerelease="$pre" -f make_latest=legacy > /dev/null ;;
             false) echo "$TAG is already published" ;;
             *) echo "::error::Could not read the release state of $TAG"; exit 1 ;;
           esac
