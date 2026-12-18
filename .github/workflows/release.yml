@@ -137,7 +137,10 @@ jobs:
           now=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$TAG" --jq .sha)
           [ "$now" = "$SHA" ] || { echo "::error::$TAG moved from $SHA to $now"; exit 1; }
           # A failed upload can leave an empty `starter` asset; the attach step replaces it.
-          assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '[.assets[] | select(.state == "uploaded") | {name, digest}]')
+          # The tag endpoint hides drafts; `gh release view` finds them by id.
+          release_id=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId --jq .databaseId)
+          [ -n "$release_id" ] || { echo "::error::No release for $TAG"; exit 1; }
+          assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" --jq '[.assets[] | select(.state == "uploaded") | {name, digest}]')
           code=$(curl -sS -o "$RUNNER_TEMP/pypi.json" -w '%{http_code}' "https://pypi.org/pypi/$PROJECT/${TAG#v}/json")
           case "$code" in
             200) pypi=$(jq '[.urls[] | {name: .filename, digest: ("sha256:" + .digests.sha256)}]' "$RUNNER_TEMP/pypi.json") ;;
@@ -187,7 +190,10 @@ jobs:
           TAG: ${{ needs.target.outputs.tag }}
         # Identical files already attached are skipped; a different digest stops the run.
         run: |
-          assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets')
+          # The tag endpoint hides drafts; `gh release view` finds them by id.
+          release_id=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId --jq .databaseId)
+          [ -n "$release_id" ] || { echo "::error::No release for $TAG"; exit 1; }
+          assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" --jq '.assets')
           for f in dist/*; do
             name=$(basename "$f")
             # Remove an empty placeholder left by a failed upload, then upload again.
