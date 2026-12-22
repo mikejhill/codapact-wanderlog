@@ -530,6 +530,8 @@ class Client:
         proxy: str | None = None,
         protocols: Mapping[str, Any] | None = None,
         hooks: Sequence[Any] = (),
+        insecure: bool = False,
+        server_fingerprints: Mapping[str, str] | None = None,
     ) -> None:
         self._runtime = RuntimeClient(
             _model(),
@@ -544,6 +546,8 @@ class Client:
             proxy=proxy,
             protocols={**PROTOCOLS, **(protocols or {})},
             hooks=hooks,
+            insecure=insecure,
+            server_fingerprints=server_fingerprints,
         )
         self.account = _AccountResource(self._runtime)
         self.assistant = _AssistantResource(self._runtime)

@@ -10,6 +10,10 @@ cli:
   env_prefix: WANDERLOG
   extensions: ["codapact_wanderlog._envelope:extension"]
   auth_plugin: codapact_wanderlog._account:provider
+  mcp:   # codapact-wanderlog mcp serve; read-only unless started with --access
+    instructions: >-
+      Trip tools take the trip's key, which trips_list returns. A key gives access to the
+      trip on its own, so treat it like a password.
   skill: {path: skills/codapact-wanderlog}
   auth:
     account:
