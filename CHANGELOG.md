@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/mikejhill/codapact-wanderlog/compare/v0.1.3...v0.2.0) (2026-12-22)
+
+
+### Features
+
+* serve the CLI as a local MCP server ([#15](https://github.com/mikejhill/codapact-wanderlog/issues/15)) ([af27d70](https://github.com/mikejhill/codapact-wanderlog/commit/af27d704edf66df996546c91347aa88730b07d53))
+
+
+### Bug Fixes
+
+* build source archives in the pax format ([#13](https://github.com/mikejhill/codapact-wanderlog/issues/13)) ([fd7233c](https://github.com/mikejhill/codapact-wanderlog/commit/fd7233c661100a9a55ea1a2e4fb8c7ed29fdd93d))
+
 ## [0.1.3](https://github.com/mikejhill/codapact-wanderlog/compare/v0.1.2...v0.1.3) (2026-12-10)
 
 
