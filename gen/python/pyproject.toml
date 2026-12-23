@@ -2,7 +2,7 @@
 name = "codapact-wanderlog"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = ["codapact[keyring]>=0.25.0,<0.26"]
+dependencies = ["codapact[keyring]>=0.25.1,<0.26"]
 
 [project.optional-dependencies]
 mcp = ["codapact[mcp]"]
