@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/mikejhill/codapact-wanderlog/compare/v0.2.0...v0.2.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* pick keys from the right record ([#16](https://github.com/mikejhill/codapact-wanderlog/issues/16)) ([258725c](https://github.com/mikejhill/codapact-wanderlog/commit/258725c2732c3af39b73a3dbf875ab56a7c1e030))
+
 ## [0.2.0](https://github.com/mikejhill/codapact-wanderlog/compare/v0.1.3...v0.2.0) (2026-12-22)
 
 
