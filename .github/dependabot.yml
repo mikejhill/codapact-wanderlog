@@ -12,6 +12,7 @@ updates:
     cooldown:
       default-days: 7
 
+  # Codapact is left out: a new version needs a regenerated gen/ in the same change.
   - package-ecosystem: uv
     directory: /
     schedule:
@@ -26,3 +27,5 @@ updates:
         dependency-type: development
     cooldown:
       default-days: 7
+    ignore:
+      - dependency-name: codapact
