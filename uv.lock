@@ -128,16 +128,16 @@ wheels = [
 
 [[package]]
 name = "codapact"
-version = "0.25.1"
+version = "0.29.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "graphql-core" },
     { name = "pyyaml" },
     { name = "truststore" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e7/c9/3b9d319951aa7b69a5d184069c7607c25146aefc48a2dfa7d71e404795b8/codapact-0.25.1.tar.gz", hash = "sha256:77c25d3ccc131c7a239b714033b06ccebc0f1ccaffa1fd60ef894b11141a6c19", size = 846770, upload-time = "2026-12-23T02:22:20.119Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3a/a0/87c09d715e215cb8808b074bc5104607ecd4fc7a293fb797c5ad182afedb/codapact-0.29.0.tar.gz", hash = "sha256:d4a07cfa361d170ea08f7375632f6989e970d3cad2cc398a53ee44957bf16403", size = 895448, upload-time = "2027-01-01T20:22:32.166Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/43/4e/c4243596403f455a0ac2fb83c557bf524aea98b93adff36b277f2303c322/codapact-0.25.1-py3-none-any.whl", hash = "sha256:e306066df6fefa8ba53ba697a5fa88412f7bed2295e5cf03bec7ee1f26436d10", size = 342298, upload-time = "2026-12-23T02:22:18.41Z" },
+    { url = "https://files.pythonhosted.org/packages/07/de/7641df656f14755ee947a9e1b4ec5dc85e2a115e60156acae933be55c55e/codapact-0.29.0-py3-none-any.whl", hash = "sha256:0e86a8cb6b7df2409da3453e420f2c38f5d5d7429fd4ac82148614d7f611ece5", size = 360255, upload-time = "2027-01-01T20:22:30.534Z" },
 ]
 
 [package.optional-dependencies]
@@ -172,14 +172,14 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "codapact", extras = ["keyring", "browser"], specifier = ">=0.25.1,<0.26" },
+    { name = "codapact", extras = ["keyring", "browser"], specifier = ">=0.29.0,<0.30" },
     { name = "codapact", extras = ["mcp"], marker = "extra == 'mcp'" },
 ]
 provides-extras = ["mcp"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "codapact", extras = ["keyring", "browser", "mcp"], specifier = "==0.25.1" },
+    { name = "codapact", extras = ["keyring", "browser", "mcp"], specifier = "==0.29.0" },
     { name = "pytest", specifier = ">=8" },
 ]
 

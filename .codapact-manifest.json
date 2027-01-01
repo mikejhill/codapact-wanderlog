@@ -1,10 +1,10 @@
 {
-  "config_sha256": "8eaf61c350465d729e94e9acd38569acac4e6c0f1dabfa867fe2030a17c03b89",
+  "config_sha256": "016dc6e7ed9d5286e1b125ae15c680dca5d5bbdd756cc7bde15005b5f98a7166",
   "files": {
-    "README.md": "b8ae1014179711ff890cb3bfed8f439685c228a59ba03d3674fb95fc9a378a89"
+    "README.md": "9155f5b15a333c83d4fa5c81b579ac7d43a6fb025316c7da185f11001fe1cc87"
   },
-  "generated_at": "2026-12-23T02:24:30Z",
-  "generator": "codapact/0.25.1",
+  "generated_at": "2027-01-01T21:36:27Z",
+  "generator": "codapact/0.29.0",
   "source": {
     "location": "contracts/wanderlog.yaml",
     "sha256": "7feff3e2c2250baa1e4b17b0a34c45ba46cffe8ea1ffecd6bf471d01dc8d1a70",
