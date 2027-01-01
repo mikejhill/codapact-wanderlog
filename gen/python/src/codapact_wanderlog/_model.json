@@ -19,7 +19,7 @@
     }
   ],
   "docs": "The JSON API behind wanderlog.com's web app (client 2.193, trip schema 2). Wanderlog does not publish or support this API; it was mapped from the web client and may change without notice. Every response is HTTP 200 with `success`; failures carry `errTypes` and `messages`.",
-  "model_version": 4,
+  "model_version": 5,
   "name": "Wanderlog",
   "operations": [
     {
