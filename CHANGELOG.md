@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/mikejhill/codapact-wanderlog/compare/v0.2.1...v0.3.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* regenerate with Codapact 0.29.0 ([#22](https://github.com/mikejhill/codapact-wanderlog/issues/22))
+
+### Features
+
+* regenerate with Codapact 0.29.0 ([#22](https://github.com/mikejhill/codapact-wanderlog/issues/22)) ([6a82fd0](https://github.com/mikejhill/codapact-wanderlog/commit/6a82fd0e7dec8bb1b6efe71e64358cb4aa236925))
+
 ## [0.2.1](https://github.com/mikejhill/codapact-wanderlog/compare/v0.2.0...v0.2.1) (2026-12-23)
 
 
